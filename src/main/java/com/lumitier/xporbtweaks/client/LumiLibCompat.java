@@ -5,9 +5,7 @@ import com.lumitier.lumilib.api.LumiMod;
 import com.lumitier.lumilib.api.SettingsPage;
 import com.lumitier.xporbtweaks.XpOrbTweaks;
 import com.lumitier.xporbtweaks.config.XpOrbTweaksScreen;
-import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 /**
  * Anmeldung bei LumiLib.
@@ -32,21 +30,16 @@ public final class LumiLibCompat {
 	private LumiLibCompat() {}
 
 	public static void register() {
-		ModContainer container = FabricLoader.getInstance()
-			.getModContainer(XpOrbTweaks.MOD_ID).orElse(null);
-
-		String version = container == null ? ""
-			: container.getMetadata().getVersion().getFriendlyString();
-		String name = container == null ? "Experience Orb Tweaks"
-			: container.getMetadata().getName();
-		String summary = container == null ? ""
-			: container.getMetadata().getDescription();
+		
+		String version = com.lumitier.lumilib.Platform.version(XpOrbTweaks.MOD_ID).orElse("");
+		String name = com.lumitier.lumilib.Platform.name(XpOrbTweaks.MOD_ID).orElse("Experience Orb Tweaks");
+		String summary = com.lumitier.lumilib.Platform.description(XpOrbTweaks.MOD_ID).orElse("");
 
 		LumiLibApi.register(new LumiMod(
 			XpOrbTweaks.MOD_ID,
-			Text.literal(name),
+			Component.literal(name),
 			version,
-			Text.literal(summary),
+			Component.literal(summary),
 			// Kein eigenes Sprite - LumiLib nimmt das Icon aus dem Jar.
 			null,
 			// Der bestehende YACL-Bildschirm. Sobald LumiLib Schieberegler
