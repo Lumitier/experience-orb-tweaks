@@ -2,7 +2,6 @@ package com.lumitier.xporbtweaks;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -225,7 +224,7 @@ public final class XpOrbTweaks {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private static Path configPath() {
-		return FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".json");
+		return com.lumitier.lumilib.Platform.configDir().resolve(MOD_ID + ".json");
 	}
 
 	/** Reines Daten-Transferobjekt fuer JSON. */

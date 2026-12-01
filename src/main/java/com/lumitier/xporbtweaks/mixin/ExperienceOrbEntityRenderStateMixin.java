@@ -1,7 +1,7 @@
 package com.lumitier.xporbtweaks.mixin;
 
 import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
-import net.minecraft.client.render.entity.state.ExperienceOrbEntityRenderState;
+import net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Unique;
  * Reines Datenfeld, keine Injektion in Vanilla-Code - damit kollisionsfrei
  * gegenueber jeder anderen Mod, die denselben RenderState benutzt.
  */
-@Mixin(ExperienceOrbEntityRenderState.class)
+@Mixin(ExperienceOrbRenderState.class)
 public class ExperienceOrbEntityRenderStateMixin implements XpOrbValueHolder {
 
 	@Unique

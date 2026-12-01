@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Apache-2.0"
+issueTrackerURL = "https://github.com/Lumitier/experience-orb-tweaks/issues"
+
+[[mods]]
+modId = "xporbtweaks"
+version = "${version}"
+displayName = "Experience Orb Tweaks"
+displayURL = "https://modrinth.com/mod/experience-orb-tweaks"
+logoFile = "assets/xporbtweaks/icon.png"
+authors = "Lumitier"
+description = "Client-side customization of experience orbs: size, colors, pulse, opacity - plus value-based texture tiers so merged orbs stay distinguishable."
+
+[[mixins]]
+config = "xporbtweaks.mixins.json"
+
+[[dependencies.xporbtweaks]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.11,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.xporbtweaks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.11,1.21.12)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.xporbtweaks]]
+modId = "lumilib"
+type = "required"
+versionRange = "[2.3.0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.xporbtweaks]]
+modId = "yet_another_config_lib_v3"
+type = "required"
+versionRange = "[3.8,)"
+ordering = "NONE"
+side = "CLIENT"
+

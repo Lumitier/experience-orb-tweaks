@@ -5,15 +5,15 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.lumitier.xporbtweaks.XpOrbTweaks;
 import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
-import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.command.OrderedRenderCommandQueue;
-import net.minecraft.client.render.entity.ExperienceOrbEntityRenderer;
-import net.minecraft.client.render.entity.state.ExperienceOrbEntityRenderState;
-import net.minecraft.client.render.state.CameraRenderState;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.ExperienceOrbEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.ExperienceOrbRenderer;
+import net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.entity.ExperienceOrb;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -55,7 +55,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * es zusaetzlich als synthetische Bruecken mit gleichem Namen. Deshalb ueberall
  * der volle Deskriptor; ein blosser Methodenname wuerde mehrdeutig matchen.
  */
-@Mixin(ExperienceOrbEntityRenderer.class)
+@Mixin(ExperienceOrbRenderer.class)
 public class ExperienceOrbEntityRendererMixin {
 
 	// ------------------------------------------------------------------
@@ -63,12 +63,12 @@ public class ExperienceOrbEntityRendererMixin {
 	// ------------------------------------------------------------------
 
 	@Inject(
-		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
+		method = "submit(Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
 		at = @At("HEAD"),
 		cancellable = true
 	)
-	private void xporbtweaks$maybeSkip(ExperienceOrbEntityRenderState state, MatrixStack matrices,
-	                                   OrderedRenderCommandQueue queue, CameraRenderState camera,
+	private void xporbtweaks$maybeSkip(ExperienceOrbRenderState state, PoseStack matrices,
+	                                   SubmitNodeCollector queue, CameraRenderState camera,
 	                                   CallbackInfo ci) {
 		if (XpOrbTweaks.active() && !XpOrbTweaks.renderOrbs) {
 			ci.cancel();
@@ -80,10 +80,10 @@ public class ExperienceOrbEntityRendererMixin {
 	// ------------------------------------------------------------------
 
 	@WrapOperation(
-		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;scale(FFF)V")
+		method = "submit(Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
+		at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V")
 	)
-	private void xporbtweaks$scale(MatrixStack matrices, float x, float y, float z,
+	private void xporbtweaks$scale(PoseStack matrices, float x, float y, float z,
 	                               Operation<Void> original) {
 		if (!XpOrbTweaks.active()) {
 			original.call(matrices, x, y, z);
@@ -98,31 +98,31 @@ public class ExperienceOrbEntityRendererMixin {
 	// ------------------------------------------------------------------
 
 	@WrapOperation(
-		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;submitCustom(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/RenderLayer;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue$Custom;)V")
+		method = "submit(Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitCustomGeometry(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;)V")
 	)
-	private void xporbtweaks$submit(OrderedRenderCommandQueue self,
-	                                MatrixStack submitMatrices, RenderLayer layer,
-	                                OrderedRenderCommandQueue.Custom vanilla,
+	private void xporbtweaks$submit(SubmitNodeCollector self,
+	                                PoseStack submitMatrices, RenderType layer,
+	                                SubmitNodeCollector.CustomGeometryRenderer vanilla,
 	                                Operation<Void> original,
-	                                ExperienceOrbEntityRenderState state, MatrixStack matrices,
-	                                OrderedRenderCommandQueue queue, CameraRenderState camera) {
+	                                ExperienceOrbRenderState state, PoseStack matrices,
+	                                SubmitNodeCollector queue, CameraRenderState camera) {
 		if (!XpOrbTweaks.active()) {
 			original.call(self, submitMatrices, layer, vanilla);
 			return;
 		}
 
 		// UV-Kachel exakt wie Vanilla: 4x3 Kacheln a 16px auf einem 64er Atlas.
-		final int tile = state.size;
+		final int tile = state.icon;
 		final float u0 = (tile % 4 * 16 + 0)  / 64.0F;
 		final float u1 = (tile % 4 * 16 + 16) / 64.0F;
 		final float v0 = (tile / 4 * 16 + 0)  / 64.0F;
 		final float v1 = (tile / 4 * 16 + 16) / 64.0F;
-		final int light = state.light;
+		final int light = state.lightCoords;
 
 		final int value = ((XpOrbValueHolder) state).xporbtweaks$getValue();
 
-		final int argb = XpOrbTweaks.resolveColor(state.age, value);
+		final int argb = XpOrbTweaks.resolveColor(state.ageInTicks, value);
 		final int ca = (argb >>> 24) & 0xFF;
 		final int cr = (argb >> 16)  & 0xFF;
 		final int cg = (argb >> 8)   & 0xFF;
@@ -137,7 +137,7 @@ public class ExperienceOrbEntityRendererMixin {
 		final float y0 = 0.25F + (-0.25F - 0.25F) * g;
 		final float y1 = 0.25F + ( 0.75F - 0.25F) * g;
 
-		original.call(self, submitMatrices, layer, (OrderedRenderCommandQueue.Custom) (entry, consumer) -> {
+		original.call(self, submitMatrices, layer, (SubmitNodeCollector.CustomGeometryRenderer) (entry, consumer) -> {
 			xporbtweaks$vertex(consumer, entry, x0, y0, cr, cg, cb, ca, u0, v1, light);
 			xporbtweaks$vertex(consumer, entry, x1, y0, cr, cg, cb, ca, u1, v1, light);
 			xporbtweaks$vertex(consumer, entry, x1, y1, cr, cg, cb, ca, u1, v0, light);
@@ -146,16 +146,16 @@ public class ExperienceOrbEntityRendererMixin {
 	}
 
 	@Unique
-	private static void xporbtweaks$vertex(VertexConsumer consumer, MatrixStack.Entry entry,
+	private static void xporbtweaks$vertex(VertexConsumer consumer, PoseStack.Pose entry,
 	                                       float x, float y,
 	                                       int red, int green, int blue, int alpha,
 	                                       float u, float v, int light) {
-		consumer.vertex(entry, x, y, 0.0F)
-			.color(red, green, blue, alpha)
-			.texture(u, v)
-			.overlay(OverlayTexture.DEFAULT_UV)
-			.light(light)
-			.normal(entry, 0.0F, 1.0F, 0.0F);
+		consumer.addVertex(entry, x, y, 0.0F)
+			.setColor(red, green, blue, alpha)
+			.setUv(u, v)
+			.setOverlay(OverlayTexture.NO_OVERLAY)
+			.setLight(light)
+			.setNormal(entry, 0.0F, 1.0F, 0.0F);
 	}
 
 	// ------------------------------------------------------------------
@@ -164,10 +164,10 @@ public class ExperienceOrbEntityRendererMixin {
 	// ------------------------------------------------------------------
 
 	@Inject(
-		method = "updateRenderState(Lnet/minecraft/entity/ExperienceOrbEntity;Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;F)V",
+		method = "extractRenderState(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;F)V",
 		at = @At("RETURN")
 	)
-	private void xporbtweaks$updateState(ExperienceOrbEntity entity, ExperienceOrbEntityRenderState state,
+	private void xporbtweaks$updateState(ExperienceOrb entity, ExperienceOrbRenderState state,
 	                                     float tickDelta, CallbackInfo ci) {
 		// Den echten XP-Wert mitfuehren. VALUE ist TrackedData, also auch auf
 		// dem Client korrekt - auch bei einem von Clumps verschmolzenen Orb.
@@ -188,7 +188,7 @@ public class ExperienceOrbEntityRendererMixin {
 	// ------------------------------------------------------------------
 
 	@ModifyExpressionValue(
-		method = "getBlockLight(Lnet/minecraft/entity/ExperienceOrbEntity;Lnet/minecraft/util/math/BlockPos;)I",
+		method = "getBlockLightLevel(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/core/BlockPos;)I",
 		at = @At(value = "CONSTANT", args = "intValue=7")
 	)
 	private int xporbtweaks$glow(int original) {
