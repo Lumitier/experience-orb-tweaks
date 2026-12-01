@@ -1,7 +1,7 @@
 plugins {
 	// Loom 1.19.3 verlangt Gradle >= 9.8.0 und baut mit Java 25.
 	// Der Mod-Code selbst bleibt auf Java-Level 21 (siehe unten).
-	id 'fabric-loom' version '1.19.3'
+	id 'net.fabricmc.fabric-loom' version '1.19.6'
 	id 'maven-publish'
 }
 
@@ -33,9 +33,8 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	// MixinExtras: Loader liefert es nur im 'development'-Scope, daher explizit
 	// einbinden und via include() ins Jar buendeln.
@@ -46,25 +45,23 @@ dependencies {
 	// Config-UI + Zahnrad in der Mod-Liste.
 	//   yacl    pHWDw3Vc = 3.8.2+1.21.11-fabric
 	//   modmenu cLkYaVuL = 17.0.1
-	modImplementation "maven.modrinth:yacl:pHWDw3Vc"
-	modImplementation "maven.modrinth:modmenu:cLkYaVuL"
+	implementation "maven.modrinth:yacl:s9SjoFu1"
+	implementation "maven.modrinth:modmenu:xckkBHD5"
 
 	// LumiLib: ab dieser Version PFLICHT (fabric.mod.json), aber
 	// NICHT mitbuendeln. Der Nutzer installiert sie einmal, nicht
 	// fuenfmal in fuenf Jars.
-	modCompileOnly "com.lumitier.lumilib:lumilib:1.5.4"
-	modLocalRuntime "com.lumitier.lumilib:lumilib:1.5.4"
+	compileOnly "com.lumitier.lumilib:lumilib:2.3.0"
 
 	// Clumps, nur zum Testen der Kompatibilitaet. modRuntimeOnly heisst:
 	// beim Starten dabei, nicht beim Kompilieren, nicht in unserer Jar.
 	// Keine Abhaengigkeit der Mod - sie laeuft mit und ohne Clumps.
 	//   OgBE8Rz4 = 29.0.0.1 (1.21.11, Fabric)
-	modRuntimeOnly "maven.modrinth:clumps:OgBE8Rz4"
 
 	// YACLs Laufzeit-Abhaengigkeit, mitgebuendelt (sonst NoClassDefFoundError
 	// org/quiltmc/parsers/json/gson/GsonWriter beim Start).
-	include(modImplementation("org.quiltmc.parsers:json:0.2.1"))
-	include(modImplementation("org.quiltmc.parsers:gson:0.2.1"))
+	include(implementation("org.quiltmc.parsers:json:0.2.1"))
+	include(implementation("org.quiltmc.parsers:gson:0.2.1"))
 }
 
 processResources {
@@ -76,14 +73,15 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	it.options.release = 25
+	it.options.compilerArgs += ["-Xmaxerrs", "5000"]
 }
 
 java {
 	withSourcesJar()
 
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {

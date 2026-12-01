@@ -7,7 +7,7 @@ import com.lumitier.xporbtweaks.XpOrbTweaks;
 import com.lumitier.xporbtweaks.config.XpOrbTweaksScreen;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 /**
  * Anmeldung bei LumiLib.
@@ -44,9 +44,9 @@ public final class LumiLibCompat {
 
 		LumiLibApi.register(new LumiMod(
 			XpOrbTweaks.MOD_ID,
-			Text.literal(name),
+			Component.literal(name),
 			version,
-			Text.literal(summary),
+			Component.literal(summary),
 			// Kein eigenes Sprite - LumiLib nimmt das Icon aus dem Jar.
 			null,
 			// Der bestehende YACL-Bildschirm. Sobald LumiLib Schieberegler

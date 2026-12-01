@@ -10,8 +10,8 @@ import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 /**
  * YACL-Config-Screen.
@@ -34,13 +34,13 @@ public final class XpOrbTweaksScreen {
 
 	private XpOrbTweaksScreen() {}
 
-	private static Text key(String id) {
-		return Text.translatable("xporbtweaks.option." + id);
+	private static Component key(String id) {
+		return Component.translatable("xporbtweaks.option." + id);
 	}
 
 	private static OptionDescription desc(String id) {
 		return OptionDescription.createBuilder()
-			.text(Text.translatable("xporbtweaks.option." + id + ".desc"))
+			.text(Component.translatable("xporbtweaks.option." + id + ".desc"))
 			.build();
 	}
 
@@ -96,21 +96,21 @@ public final class XpOrbTweaksScreen {
 
 	public static Screen create(Screen parent) {
 		return YetAnotherConfigLib.createBuilder()
-			.title(Text.translatable("xporbtweaks.title"))
+			.title(Component.translatable("xporbtweaks.title"))
 
 			// ================= Tab 1: General =================
 			.category(ConfigCategory.createBuilder()
-				.name(Text.translatable("xporbtweaks.category.general"))
+				.name(Component.translatable("xporbtweaks.category.general"))
 				.option(toggle("mod_enabled", true,
 					() -> XpOrbTweaks.enabled, v -> XpOrbTweaks.enabled = v))
 				.build())
 
 			// ================= Tab 2: Experience Orbs =================
 			.category(ConfigCategory.createBuilder()
-				.name(Text.translatable("xporbtweaks.category.orbs"))
+				.name(Component.translatable("xporbtweaks.category.orbs"))
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.general"))
+					.name(Component.translatable("xporbtweaks.group.general"))
 					.option(toggle("render_orbs", true,
 						() -> XpOrbTweaks.renderOrbs, v -> XpOrbTweaks.renderOrbs = v))
 					.option(intSlider("glow", 7, 0, 15, 1,
@@ -118,7 +118,7 @@ public final class XpOrbTweaksScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.scale"))
+					.name(Component.translatable("xporbtweaks.group.scale"))
 					.option(slider("scale", 0.30F, 0.05F, 2.0F, 0.01F,
 						() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v))
 					.option(toggle("scale_shadow", true,
@@ -126,7 +126,7 @@ public final class XpOrbTweaksScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.pulse"))
+					.name(Component.translatable("xporbtweaks.group.pulse"))
 					.option(toggle("should_pulse", true,
 						() -> XpOrbTweaks.shouldPulse, v -> XpOrbTweaks.shouldPulse = v))
 					.option(intSlider("pulse_speed", 10, 0, 50, 1,
@@ -134,7 +134,7 @@ public final class XpOrbTweaksScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.color"))
+					.name(Component.translatable("xporbtweaks.group.color"))
 					.option(colorPicker("color", XpOrbTweaks.DEFAULT_COLOR,
 						() -> XpOrbTweaks.color, v -> XpOrbTweaks.color = v))
 					.option(colorPicker("pulse_color", XpOrbTweaks.DEFAULT_PULSE_COLOR,
@@ -142,7 +142,7 @@ public final class XpOrbTweaksScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.rainbow"))
+					.name(Component.translatable("xporbtweaks.group.rainbow"))
 					.option(toggle("rainbow", false,
 						() -> XpOrbTweaks.rainbow, v -> XpOrbTweaks.rainbow = v))
 					.option(intSlider("rainbow_opacity", 255, 0, 255, 1,
@@ -152,7 +152,7 @@ public final class XpOrbTweaksScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.value"))
+					.name(Component.translatable("xporbtweaks.group.value"))
 					.option(toggle("value_scale", false,
 						() -> XpOrbTweaks.valueScale, v -> XpOrbTweaks.valueScale = v))
 					.option(slider("value_scale_max", 2.0F, 1.0F, 5.0F, 0.1F,
