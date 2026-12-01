@@ -44,16 +44,16 @@ dependencies {
 	include(implementation("io.github.llamalad7:mixinextras-fabric:0.5.5"))
 
 	// Config-UI + Zahnrad in der Mod-Liste.
-	//   yacl    pHWDw3Vc = 3.8.2+1.21.11-fabric
-	//   modmenu cLkYaVuL = 17.0.1
-	modImplementation "maven.modrinth:yacl:pHWDw3Vc"
-	modImplementation "maven.modrinth:modmenu:cLkYaVuL"
+	//   yacl    iPLhsWMM = 3.8.2+1.21.6-fabric
+	//   modmenu ku5NivOP = 15.0.2
+	modImplementation "maven.modrinth:yacl:iPLhsWMM"
+	modImplementation "maven.modrinth:modmenu:ku5NivOP"
 
 	// LumiLib: ab dieser Version PFLICHT (fabric.mod.json), aber
 	// NICHT mitbuendeln. Der Nutzer installiert sie einmal, nicht
 	// fuenfmal in fuenf Jars.
-	modCompileOnly "com.lumitier.lumilib:lumilib:1.5.4"
-	modLocalRuntime "com.lumitier.lumilib:lumilib:1.5.4"
+	modCompileOnly "com.lumitier.lumilib:lumilib:2.3.0"
+	modLocalRuntime "com.lumitier.lumilib:lumilib:2.3.0"
 
 	// Clumps, nur zum Testen der Kompatibilitaet. modRuntimeOnly heisst:
 	// beim Starten dabei, nicht beim Kompilieren, nicht in unserer Jar.
@@ -94,3 +94,5 @@ jar {
 		rename { "${it}_${project.archives_base_name}" }
 	}
 }
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ["-Xmaxerrs", "5000"] }

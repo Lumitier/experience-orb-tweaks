@@ -6,12 +6,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.lumitier.xporbtweaks.XpOrbTweaks;
 import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
 import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.ExperienceOrbEntityRenderer;
 import net.minecraft.client.render.entity.state.ExperienceOrbEntityRenderState;
-import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.ExperienceOrbEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Alle Ziele sind gegen den dekompilierten 1.21.11-Code (Yarn 1.21.11+build.6)
  * und gegen javap auf dem gemergten Jar verifiziert. Der Vanilla-Code:
  *
+ *   (Beschreibung von 1.21.11 - auf 1.21.8 siehe xporbtweaks$vertexColor.)
  *   render(state, matrices, queue, camera):
  *     int i = state.size;                         -> UV-Kachel der Textur
  *     float o = state.age / 2.0F;                 -> Pulsphase
@@ -63,12 +62,12 @@ public class ExperienceOrbEntityRendererMixin {
 	// ------------------------------------------------------------------
 
 	@Inject(
-		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
+		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
 		at = @At("HEAD"),
 		cancellable = true
 	)
 	private void xporbtweaks$maybeSkip(ExperienceOrbEntityRenderState state, MatrixStack matrices,
-	                                   OrderedRenderCommandQueue queue, CameraRenderState camera,
+	                                   VertexConsumerProvider consumers, int light,
 	                                   CallbackInfo ci) {
 		if (XpOrbTweaks.active() && !XpOrbTweaks.renderOrbs) {
 			ci.cancel();
@@ -80,7 +79,7 @@ public class ExperienceOrbEntityRendererMixin {
 	// ------------------------------------------------------------------
 
 	@WrapOperation(
-		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
+		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;scale(FFF)V")
 	)
 	private void xporbtweaks$scale(MatrixStack matrices, float x, float y, float z,
@@ -94,55 +93,41 @@ public class ExperienceOrbEntityRendererMixin {
 	}
 
 	// ------------------------------------------------------------------
-	// Farbe: eigener Zeichenaufruf statt des Vanilla-Lambdas.
+	// Farbe: eigener Eckpunkt statt Vanillas vertex().
+	//
+	// 1.21.8 zeichnet noch direkt: render() ruft viermal die private
+	// statische vertex(...) mit fester Farbe (rot/blau pulsierend, gruen
+	// 255, Deckkraft 128). Jeder dieser Aufrufe wird hier ersetzt - Lage,
+	// Textur und Licht kommen von Vanilla, Farbe und Groesse von uns.
+	// Alles drumherum (push, Kameraausrichtung, scale, pop, Schatten)
+	// bleibt Vanilla.
 	// ------------------------------------------------------------------
 
 	@WrapOperation(
-		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;submitCustom(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/RenderLayer;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue$Custom;)V")
+		method = "render(Lnet/minecraft/client/render/entity/state/ExperienceOrbEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ExperienceOrbEntityRenderer;vertex(Lnet/minecraft/client/render/VertexConsumer;Lnet/minecraft/client/util/math/MatrixStack$Entry;FFIIIFFI)V")
 	)
-	private void xporbtweaks$submit(OrderedRenderCommandQueue self,
-	                                MatrixStack submitMatrices, RenderLayer layer,
-	                                OrderedRenderCommandQueue.Custom vanilla,
-	                                Operation<Void> original,
-	                                ExperienceOrbEntityRenderState state, MatrixStack matrices,
-	                                OrderedRenderCommandQueue queue, CameraRenderState camera) {
+	private void xporbtweaks$vertexColor(VertexConsumer consumer, MatrixStack.Entry entry,
+	                                     float x, float y, int red, int green, int blue,
+	                                     float u, float v, int light,
+	                                     Operation<Void> original,
+	                                     ExperienceOrbEntityRenderState state, MatrixStack matrices,
+	                                     VertexConsumerProvider consumers, int lightArg) {
 		if (!XpOrbTweaks.active()) {
-			original.call(self, submitMatrices, layer, vanilla);
+			original.call(consumer, entry, x, y, red, green, blue, u, v, light);
 			return;
 		}
-
-		// UV-Kachel exakt wie Vanilla: 4x3 Kacheln a 16px auf einem 64er Atlas.
-		final int tile = state.size;
-		final float u0 = (tile % 4 * 16 + 0)  / 64.0F;
-		final float u1 = (tile % 4 * 16 + 16) / 64.0F;
-		final float v0 = (tile / 4 * 16 + 0)  / 64.0F;
-		final float v1 = (tile / 4 * 16 + 16) / 64.0F;
-		final int light = state.light;
-
 		final int value = ((XpOrbValueHolder) state).xporbtweaks$getValue();
-
 		final int argb = XpOrbTweaks.resolveColor(state.age, value);
-		final int ca = (argb >>> 24) & 0xFF;
-		final int cr = (argb >> 16)  & 0xFF;
-		final int cg = (argb >> 8)   & 0xFF;
-		final int cb = argb          & 0xFF;
 
-		// Groesse nach XP-Wert. Nicht ueber matrixStack.scale, weil der Aufruf
-		// vor submitCustom liegt und dort der RenderState nicht vorliegt -
-		// stattdessen direkt an den Eckpunkten, um die Quadmitte (0, 0.25).
+		// Groesse nach XP-Wert, um die Quadmitte (0, 0.25).
 		final float g = XpOrbTweaks.valueScale ? XpOrbTweaks.valueScaleFactor(value) : 1.0F;
-		final float x0 = -0.5F * g;
-		final float x1 =  0.5F * g;
-		final float y0 = 0.25F + (-0.25F - 0.25F) * g;
-		final float y1 = 0.25F + ( 0.75F - 0.25F) * g;
+		float sx = x * g;
+		float sy = 0.25F + (y - 0.25F) * g;
 
-		original.call(self, submitMatrices, layer, (OrderedRenderCommandQueue.Custom) (entry, consumer) -> {
-			xporbtweaks$vertex(consumer, entry, x0, y0, cr, cg, cb, ca, u0, v1, light);
-			xporbtweaks$vertex(consumer, entry, x1, y0, cr, cg, cb, ca, u1, v1, light);
-			xporbtweaks$vertex(consumer, entry, x1, y1, cr, cg, cb, ca, u1, v0, light);
-			xporbtweaks$vertex(consumer, entry, x0, y1, cr, cg, cb, ca, u0, v0, light);
-		});
+		xporbtweaks$vertex(consumer, entry, sx, sy,
+			(argb >> 16) & 0xFF, (argb >> 8) & 0xFF, argb & 0xFF, (argb >>> 24) & 0xFF,
+			u, v, light);
 	}
 
 	@Unique
@@ -172,6 +157,8 @@ public class ExperienceOrbEntityRendererMixin {
 		// Den echten XP-Wert mitfuehren. VALUE ist TrackedData, also auch auf
 		// dem Client korrekt - auch bei einem von Clumps verschmolzenen Orb.
 		((XpOrbValueHolder) state).xporbtweaks$setValue(entity.getValue());
+		// Der RenderState wird wiederverwendet - Faktor immer neu setzen.
+		((XpOrbValueHolder) state).xporbtweaks$setShadowScale(1.0F);
 
 		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
 			return;
@@ -180,7 +167,8 @@ public class ExperienceOrbEntityRendererMixin {
 		if (XpOrbTweaks.valueScale) {
 			f *= XpOrbTweaks.valueScaleFactor(entity.getValue());
 		}
-		state.shadowRadius *= f;
+		// 1.21.8: angewendet in EntityRenderDispatcherMixin.
+		((XpOrbValueHolder) state).xporbtweaks$setShadowScale(f);
 	}
 
 	// ------------------------------------------------------------------
