@@ -173,6 +173,22 @@ public class ExperienceOrbEntityRendererMixin {
 		// dem Client korrekt - auch bei einem von Clumps verschmolzenen Orb.
 		((XpOrbValueHolder) state).xporbtweaks$setValue(entity.getValue());
 
+		// Wert ueber der Kugel. Vanilla zeichnet ihn: render() ruft am Ende
+		// super.render(), und das zeichnet displayName an nameLabelPos.
+		float range = XpOrbTweaks.valueLabelRange;
+		if (XpOrbTweaks.active() && XpOrbTweaks.valueLabels
+				&& state.squaredDistanceToCamera <= range * range) {
+			float size = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
+			if (XpOrbTweaks.valueScale) {
+				size *= XpOrbTweaks.valueScaleFactor(entity.getValue());
+			}
+			state.displayName = net.minecraft.text.Text.literal("+" + entity.getValue())
+				.withColor(0x80FF20);
+			state.nameLabelPos = new net.minecraft.util.math.Vec3d(0.0, size * 0.6F - 0.15F, 0.0);
+			// Nie durch Waende.
+			state.sneaking = true;
+		}
+
 		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
 			return;
 		}
