@@ -51,7 +51,7 @@ dependencies {
 	// LumiLib: ab dieser Version PFLICHT (fabric.mod.json), aber
 	// NICHT mitbuendeln. Der Nutzer installiert sie einmal, nicht
 	// fuenfmal in fuenf Jars.
-	compileOnly "com.lumitier.lumilib:lumilib:2.3.0"
+	compileOnly "com.lumitier.lumilib:lumilib:2.4.0-beta.1"
 
 	// Clumps, nur zum Testen der Kompatibilitaet. modRuntimeOnly heisst:
 	// beim Starten dabei, nicht beim Kompilieren, nicht in unserer Jar.
