@@ -163,6 +163,10 @@ public final class XpOrbTweaksScreen {
 						() -> XpOrbTweaks.valueColorHigh, v -> XpOrbTweaks.valueColorHigh = v))
 					.option(intSlider("value_max", 2477, 10, 100000, 10,
 						() -> XpOrbTweaks.valueMax, v -> XpOrbTweaks.valueMax = v))
+					.option(toggle("value_labels", false,
+						() -> XpOrbTweaks.valueLabels, v -> XpOrbTweaks.valueLabels = v))
+					.option(slider("value_label_range", 8.0F, 2.0F, 32.0F, 1.0F,
+						() -> XpOrbTweaks.valueLabelRange, v -> XpOrbTweaks.valueLabelRange = v))
 					.build())
 
 				.build())

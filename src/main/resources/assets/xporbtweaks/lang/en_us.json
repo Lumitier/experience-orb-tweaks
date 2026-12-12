@@ -41,5 +41,9 @@
   "xporbtweaks.option.value_color_high": "High Value Color",
   "xporbtweaks.option.value_color_high.desc": "The color an orb reaches at Max Value. The alpha channel blends in too.",
   "xporbtweaks.option.value_max": "Max Value",
-  "xporbtweaks.option.value_max.desc": "The XP amount that counts as the top of the scale. 2477 is vanilla's cap; raise it if Clumps regularly builds bigger orbs. The scale is logarithmic."
+  "xporbtweaks.option.value_max.desc": "The XP amount that counts as the top of the scale. 2477 is vanilla's cap; raise it if Clumps regularly builds bigger orbs. The scale is logarithmic.",
+  "xporbtweaks.option.value_labels": "Show value",
+  "xporbtweaks.option.value_labels.desc": "Writes how much XP an orb is worth above it, e.g. \"+17\". Never through walls.",
+  "xporbtweaks.option.value_label_range": "Value range",
+  "xporbtweaks.option.value_label_range.desc": "Up to how many blocks away the value is shown."
 }
