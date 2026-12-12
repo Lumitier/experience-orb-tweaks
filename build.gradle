@@ -39,8 +39,6 @@ repositories {
 
 dependencies {
 	compileOnly "maven.modrinth:yacl:${project.yacl_version}"
-	// LumiLib fuer NeoForge, lokal veroeffentlicht (publishToMavenLocal).
-	compileOnly "com.lumitier.lumilib:lumilib-neoforge:${project.lumilib_version}"
 }
 
 tasks.withType(JavaCompile).configureEach {

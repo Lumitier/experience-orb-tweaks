@@ -26,4 +26,17 @@ public class ExperienceOrbEntityRenderStateMixin implements XpOrbValueHolder {
 	public void xporbtweaks$setValue(int value) {
 		this.xporbtweaks$value = value;
 	}
+
+	@Unique
+	private float xporbtweaks$shadowScale = 1.0F;
+
+	@Override
+	public float xporbtweaks$getShadowScale() {
+		return this.xporbtweaks$shadowScale;
+	}
+
+	@Override
+	public void xporbtweaks$setShadowScale(float factor) {
+		this.xporbtweaks$shadowScale = factor;
+	}
 }

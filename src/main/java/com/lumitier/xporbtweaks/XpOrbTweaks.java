@@ -231,7 +231,7 @@ public final class XpOrbTweaks {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private static Path configPath() {
-		return com.lumitier.lumilib.Platform.configDir().resolve(MOD_ID + ".json");
+		return net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve(MOD_ID + ".json");
 	}
 
 	/** Reines Daten-Transferobjekt fuer JSON. */

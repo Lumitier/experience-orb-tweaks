@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "ExperienceOrbEntityRendererMixin",
-    "ExperienceOrbEntityRenderStateMixin"
+    "ExperienceOrbEntityRenderStateMixin",
+    "EntityRenderDispatcherMixin"
   ],
   "injectors": {
     "defaultRequire": 1

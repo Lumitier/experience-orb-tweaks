@@ -1,0 +1,33 @@
+package com.lumitier.xporbtweaks.mixin;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+/**
+ * Schattengroesse auf 1.21.8.
+ *
+ * Bis 1.21.8 steht der Schattenradius nicht im RenderState, sondern wird beim
+ * Zeichnen im EntityRenderDispatcher vom Renderer erfragt. Ab 1.21.9 setzt
+ * die Mod ihn direkt im RenderState. Hier wird derselbe Faktor an der Stelle
+ * angewendet, an der 1.21.8 ihn liest. ModifyExpressionValue ist stapelbar -
+ * Shadow Tweaks greift an derselben Stelle ein, beides vertraegt sich.
+ */
+@Mixin(EntityRenderDispatcher.class)
+public abstract class EntityRenderDispatcherMixin {
+
+	@ModifyExpressionValue(
+		method = "render(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;DDDLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/renderer/entity/EntityRenderer;)V",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;getShadowRadius(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)F")
+	)
+	private float xporbtweaks$shadowScale(float original, EntityRenderState state) {
+		if (state instanceof ExperienceOrbRenderState s) {
+			return original * ((XpOrbValueHolder) s).xporbtweaks$getShadowScale();
+		}
+		return original;
+	}
+}

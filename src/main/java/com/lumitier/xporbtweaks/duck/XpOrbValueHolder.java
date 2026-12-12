@@ -1,7 +1,7 @@
 package com.lumitier.xporbtweaks.duck;
 
 /**
- * Wird per Mixin auf ExperienceOrbEntityRenderState aufgesetzt.
+ * Wird per Mixin auf ExperienceOrbRenderState aufgesetzt.
  *
  * Vanilla legt im RenderState nur die Texturstufe (0..10) ab, nicht den echten
  * XP-Wert. Mit Clumps ist das zu wenig: ab 2477 XP liefert getOrbSize() immer
@@ -13,4 +13,9 @@ public interface XpOrbValueHolder {
 	int xporbtweaks$getValue();
 
 	void xporbtweaks$setValue(int value);
+
+	/** Faktor fuer den Schattenradius (1.21.8: Radius steht nicht im RenderState). */
+	float xporbtweaks$getShadowScale();
+
+	void xporbtweaks$setShadowScale(float factor);
 }
