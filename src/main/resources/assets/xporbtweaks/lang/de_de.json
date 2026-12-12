@@ -41,5 +41,9 @@
   "xporbtweaks.option.value_color_high": "Farbe für hohe Werte",
   "xporbtweaks.option.value_color_high.desc": "Die Farbe, die eine Kugel beim Maximalwert erreicht. Der Alphakanal wird mitgeblendet.",
   "xporbtweaks.option.value_max": "Maximalwert",
-  "xporbtweaks.option.value_max.desc": "Die XP-Menge, die als oberes Ende der Skala gilt. 2477 ist Vanillas Deckel; höher setzen, wenn Clumps regelmäßig größere Kugeln baut. Die Skala ist logarithmisch."
+  "xporbtweaks.option.value_max.desc": "Die XP-Menge, die als oberes Ende der Skala gilt. 2477 ist Vanillas Deckel; höher setzen, wenn Clumps regelmäßig größere Kugeln baut. Die Skala ist logarithmisch.",
+  "xporbtweaks.option.value_labels": "Wert anzeigen",
+  "xporbtweaks.option.value_labels.desc": "Schreibt über die Kugel, wie viel XP sie wert ist, z. B. „+17“. Nie durch Wände.",
+  "xporbtweaks.option.value_label_range": "Reichweite für den Wert",
+  "xporbtweaks.option.value_label_range.desc": "Bis zu wie vielen Blöcken Entfernung der Wert erscheint."
 }

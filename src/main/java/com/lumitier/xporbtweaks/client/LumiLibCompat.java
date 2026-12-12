@@ -111,6 +111,10 @@ public final class LumiLibCompat {
 					() -> XpOrbTweaks.valueColorHigh, v -> XpOrbTweaks.valueColorHigh = v, XpOrbTweaks.DEFAULT_VALUE_COLOR)
 				.intSlider("value_max", 10, 100000, 10,
 					() -> XpOrbTweaks.valueMax, v -> XpOrbTweaks.valueMax = v, 2477)
+				.toggle("value_labels",
+					() -> XpOrbTweaks.valueLabels, v -> XpOrbTweaks.valueLabels = v, false)
+				.slider("value_label_range", 2.0F, 32.0F, 1.0F,
+					() -> XpOrbTweaks.valueLabelRange, v -> XpOrbTweaks.valueLabelRange = v, 8.0F)
 			.save(XpOrbTweaks::save)
 			.build();
 	}

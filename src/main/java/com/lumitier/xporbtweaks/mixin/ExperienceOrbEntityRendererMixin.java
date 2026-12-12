@@ -173,6 +173,22 @@ public class ExperienceOrbEntityRendererMixin {
 		// dem Client korrekt - auch bei einem von Clumps verschmolzenen Orb.
 		((XpOrbValueHolder) state).xporbtweaks$setValue(entity.getValue());
 
+		// Wert ueber der Kugel. Vanilla zeichnet ihn: render() ruft am Ende
+		// super.submit(), und das zeichnet nameTag an nameTagAttachment.
+		float range = XpOrbTweaks.valueLabelRange;
+		if (XpOrbTweaks.active() && XpOrbTweaks.valueLabels
+				&& state.distanceToCameraSq <= range * range) {
+			float size = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
+			if (XpOrbTweaks.valueScale) {
+				size *= XpOrbTweaks.valueScaleFactor(entity.getValue());
+			}
+			state.nameTag = net.minecraft.network.chat.Component.literal("+" + entity.getValue())
+				.withColor(0x80FF20);
+			state.nameTagAttachment = new net.minecraft.world.phys.Vec3(0.0, size * 0.6F - 0.15F, 0.0);
+			// Nie durch Waende.
+			state.isDiscrete = true;
+		}
+
 		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
 			return;
 		}
