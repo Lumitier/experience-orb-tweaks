@@ -111,6 +111,12 @@ public final class XpOrbTweaks {
 	/** Wert, ab dem das obere Ende erreicht ist. 2477 ist Vanillas Deckel. */
 	public static volatile int valueMax = 2477;
 
+	/** Den XP-Wert als "+17" ueber den Kugeln anzeigen. */
+	public static volatile boolean valueLabels = false;
+
+	/** Bis zu dieser Entfernung in Bloecken. */
+	public static volatile float valueLabelRange = 8.0F;
+
 	/** 0..1, wie weit eine Kugel im konfigurierten Wertebereich liegt. */
 	public static float valueFraction(int value) {
 		int max = clampInt(valueMax, 10, 100000);
@@ -215,6 +221,7 @@ public final class XpOrbTweaks {
 		rainbowSpeed   = clampInt(rainbowSpeed, 1, 50);
 		valueScaleMax  = clamp(valueScaleMax, 1.0F, 5.0F);
 		valueMax       = clampInt(valueMax, 10, 100000);
+		valueLabelRange = clamp(valueLabelRange, 2.0F, 32.0F);
 	}
 
 	// ------------------------------------------------------------------
@@ -246,6 +253,8 @@ public final class XpOrbTweaks {
 		boolean valueColor = false;
 		int valueColorHigh = DEFAULT_VALUE_COLOR;
 		int valueMax = 2477;
+		boolean valueLabels = false;
+		float valueLabelRange = 8.0F;
 	}
 
 	public static void load() {
@@ -272,6 +281,8 @@ public final class XpOrbTweaks {
 						valueColor     = d.valueColor;
 						valueColorHigh = d.valueColorHigh;
 						valueMax       = d.valueMax;
+						valueLabels    = d.valueLabels;
+						valueLabelRange = d.valueLabelRange;
 					}
 				}
 			}
@@ -305,6 +316,8 @@ public final class XpOrbTweaks {
 			d.valueColor     = valueColor;
 			d.valueColorHigh = valueColorHigh;
 			d.valueMax       = valueMax;
+			d.valueLabels    = valueLabels;
+			d.valueLabelRange = valueLabelRange;
 			try (Writer w = Files.newBufferedWriter(p)) {
 				GSON.toJson(d, w);
 			}
