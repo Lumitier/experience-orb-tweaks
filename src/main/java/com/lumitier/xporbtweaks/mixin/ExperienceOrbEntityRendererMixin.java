@@ -211,6 +211,6 @@ public class ExperienceOrbEntityRendererMixin {
 		if (!XpOrbTweaks.active()) {
 			return original;
 		}
-		return XpOrbTweaks.clampInt(XpOrbTweaks.glow, 0, 15);
+		return XpOrbTweaks.clampInt(XpOrbTweaks.glow, 0, XpOrbTweaks.VANILLA_GLOW);
 	}
 }

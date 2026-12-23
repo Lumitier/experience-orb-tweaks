@@ -69,8 +69,11 @@ public final class XpOrbTweaks {
 	/** Erfahrungskugeln ueberhaupt zeichnen. */
 	public static volatile boolean renderOrbs = true;
 
-	/** Eigenleuchten: Aufschlag auf das Blocklicht, 0..15. Vanilla ist 7. */
-	public static volatile int glow = 7;
+	/** Vanillas Aufschlag auf das Blocklicht - zugleich das Maximum. */
+	public static final int VANILLA_GLOW = 7;
+
+	/** Eigenleuchten: Aufschlag auf das Blocklicht, 0..7. */
+	public static volatile int glow = VANILLA_GLOW;
 
 	/** Absolute Groesse. Vanilla ist 0.30, das ist zugleich das Maximum. */
 	public static volatile float scale = VANILLA_SCALE;
@@ -229,7 +232,7 @@ public final class XpOrbTweaks {
 	/** Alle Werte in gueltige Bereiche zwingen. */
 	public static void sanitize() {
 		scale          = clamp(scale, 0.05F, VANILLA_SCALE);
-		glow           = clampInt(glow, 0, 15);
+		glow           = clampInt(glow, 0, VANILLA_GLOW);
 		pulseSpeed     = clampInt(pulseSpeed, 0, 50);
 		rainbowOpacity = clampInt(rainbowOpacity, 0, 255);
 		rainbowSpeed   = clampInt(rainbowSpeed, 1, 50);
@@ -252,7 +255,7 @@ public final class XpOrbTweaks {
 	private static final class Data {
 		boolean enabled = true;
 		boolean renderOrbs = true;
-		int glow = 7;
+		int glow = VANILLA_GLOW;
 		float scale = VANILLA_SCALE;
 		boolean scaleShadow = true;
 		boolean shouldPulse = true;

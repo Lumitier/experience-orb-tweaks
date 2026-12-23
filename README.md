@@ -16,7 +16,7 @@ colour, or both.
 
 ## Features
 
-- **Opacity and self-illumination** fully adjustable, **size** from tiny up to
+- **Opacity** fully adjustable, **size** and **self-illumination** up to
   vanilla
 - **Two colour pickers with hex input** — a base colour and a pulse colour,
   with a fade in between
@@ -51,7 +51,7 @@ valid ranges on load, and a broken file falls back to the defaults.
 
 ## Fair by design
 
-Orbs only get **smaller** than vanilla, never bigger. A big orb could stick out
+Orbs only get **smaller** and **darker** than vanilla, never bigger or brighter. A big orb could stick out
 from behind a wall and give away a fight or a grinder, so the mod doesn't allow
 it – not even for values typed into the config file.
 
