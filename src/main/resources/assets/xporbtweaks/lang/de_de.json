@@ -11,8 +11,6 @@
   "xporbtweaks.option.mod_enabled.desc": "Schaltet die Mod an oder aus. Erfahrungskugeln sehen dann exakt wie in Vanilla aus.",
   "xporbtweaks.option.render_orbs": "Erfahrungskugeln zeichnen",
   "xporbtweaks.option.render_orbs.desc": "Erfahrungskugeln überhaupt darstellen. Aus blendet sie komplett aus, samt Schatten.",
-  "xporbtweaks.option.glow": "Eigenleuchten",
-  "xporbtweaks.option.glow.desc": "Zusätzliches Licht, das die Kugel auf sich selbst wirft, damit sie im Dunkeln sichtbar bleibt. 7 ist Vanilla und das Maximum, 0 schaltet es aus.",
   "xporbtweaks.option.scale": "Größe",
   "xporbtweaks.option.scale.desc": "Größe der Kugel. 0,30 ist Vanilla und das Maximum, damit Kugeln nie hinter Wänden hervorragen.",
   "xporbtweaks.option.scale_shadow": "Schatten mitskalieren",

@@ -83,8 +83,6 @@ public final class LumiLibCompat {
 					() -> XpOrbTweaks.enabled, v -> XpOrbTweaks.enabled = v, true)
 				.toggle("render_orbs",
 					() -> XpOrbTweaks.renderOrbs, v -> XpOrbTweaks.renderOrbs = v, true)
-				.intSlider("glow", 0, XpOrbTweaks.VANILLA_GLOW, 1,
-					() -> XpOrbTweaks.glow, v -> XpOrbTweaks.glow = v, 7)
 			.section("scale")
 				.slider("scale", 0.05F, XpOrbTweaks.VANILLA_SCALE, 0.01F,
 					() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v, 0.30F)

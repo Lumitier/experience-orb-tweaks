@@ -49,7 +49,6 @@ Vier Eingriffe in `net.minecraft.client.render.entity.ExperienceOrbEntityRendere
 | `@ModifyArgs` | `MatrixStack.scale(FFF)` in `render` | Groesse |
 | `@Redirect` | `OrderedRenderCommandQueue.submitCustom(...)` in `render` | Farbe, Deckkraft, Groesse nach Wert |
 | `@Inject` RETURN | `updateRenderState` | XP-Wert in den State, Schattengroesse |
-| `@ModifyConstant` intValue=7 | `getBlockLight` | Eigenleuchten |
 
 ### `ExperienceOrbEntityRenderStateMixin`
 

@@ -16,8 +16,7 @@ colour, or both.
 
 ## Features
 
-- **Opacity** fully adjustable, **size** and **self-illumination** up to
-  vanilla
+- **Opacity** fully adjustable, **size** from tiny up to vanilla
 - **Two colour pickers with hex input** — a base colour and a pulse colour,
   with a fade in between
 - **Rainbow mode** with its own speed and opacity
@@ -36,7 +35,7 @@ Every setting applies instantly, no restart needed.
 | Tab | Group | Options |
 |---|---|---|
 | General | — | Mod on/off |
-| Experience Orbs | General Settings | Render orbs, self-illumination |
+| Experience Orbs | General Settings | Render orbs |
 | | Scale Settings | Scale, scale shadow |
 | | Pulse Settings | Should pulse, pulse speed |
 | | Color Settings | Color, pulse color |
@@ -51,7 +50,8 @@ valid ranges on load, and a broken file falls back to the defaults.
 
 ## Fair by design
 
-Orbs only get **smaller** and **darker** than vanilla, never bigger or brighter. A big orb could stick out
+Orbs only get **smaller** than vanilla, never bigger, and glow exactly as much
+as in vanilla. A big orb could stick out
 from behind a wall and give away a fight or a grinder, so the mod doesn't allow
 it – not even for values typed into the config file.
 

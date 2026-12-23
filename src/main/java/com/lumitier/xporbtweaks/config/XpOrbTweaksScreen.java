@@ -113,8 +113,6 @@ public final class XpOrbTweaksScreen {
 					.name(Text.translatable("xporbtweaks.group.general"))
 					.option(toggle("render_orbs", true,
 						() -> XpOrbTweaks.renderOrbs, v -> XpOrbTweaks.renderOrbs = v))
-					.option(intSlider("glow", 7, 0, XpOrbTweaks.VANILLA_GLOW, 1,
-						() -> XpOrbTweaks.glow, v -> XpOrbTweaks.glow = v))
 					.build())
 
 				.group(OptionGroup.createBuilder()

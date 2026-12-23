@@ -69,12 +69,6 @@ public final class XpOrbTweaks {
 	/** Erfahrungskugeln ueberhaupt zeichnen. */
 	public static volatile boolean renderOrbs = true;
 
-	/** Vanillas Aufschlag auf das Blocklicht - zugleich das Maximum. */
-	public static final int VANILLA_GLOW = 7;
-
-	/** Eigenleuchten: Aufschlag auf das Blocklicht, 0..7. */
-	public static volatile int glow = VANILLA_GLOW;
-
 	/** Absolute Groesse. Vanilla ist 0.30, das ist zugleich das Maximum. */
 	public static volatile float scale = VANILLA_SCALE;
 
@@ -232,7 +226,6 @@ public final class XpOrbTweaks {
 	/** Alle Werte in gueltige Bereiche zwingen. */
 	public static void sanitize() {
 		scale          = clamp(scale, 0.05F, VANILLA_SCALE);
-		glow           = clampInt(glow, 0, VANILLA_GLOW);
 		pulseSpeed     = clampInt(pulseSpeed, 0, 50);
 		rainbowOpacity = clampInt(rainbowOpacity, 0, 255);
 		rainbowSpeed   = clampInt(rainbowSpeed, 1, 50);
@@ -255,7 +248,6 @@ public final class XpOrbTweaks {
 	private static final class Data {
 		boolean enabled = true;
 		boolean renderOrbs = true;
-		int glow = VANILLA_GLOW;
 		float scale = VANILLA_SCALE;
 		boolean scaleShadow = true;
 		boolean shouldPulse = true;
@@ -283,7 +275,6 @@ public final class XpOrbTweaks {
 					if (d != null) {
 						enabled        = d.enabled;
 						renderOrbs     = d.renderOrbs;
-						glow           = d.glow;
 						scale          = d.scale;
 						scaleShadow    = d.scaleShadow;
 						shouldPulse    = d.shouldPulse;
@@ -318,7 +309,6 @@ public final class XpOrbTweaks {
 			Data d = new Data();
 			d.enabled        = enabled;
 			d.renderOrbs     = renderOrbs;
-			d.glow           = glow;
 			d.scale          = scale;
 			d.scaleShadow    = scaleShadow;
 			d.shouldPulse    = shouldPulse;

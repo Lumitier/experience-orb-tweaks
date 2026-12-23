@@ -11,8 +11,6 @@
   "xporbtweaks.option.mod_enabled.desc": "Toggles the mod on or off. Experience orbs then look exactly like vanilla.",
   "xporbtweaks.option.render_orbs": "Render Experience Orb Entities",
   "xporbtweaks.option.render_orbs.desc": "Draw experience orbs at all. Turning this off hides them completely, shadow included.",
-  "xporbtweaks.option.glow": "Self-illumination",
-  "xporbtweaks.option.glow.desc": "Extra light the orb emits onto itself, so it stays visible in the dark. 7 is vanilla and the maximum, 0 turns it off.",
   "xporbtweaks.option.scale": "Scale",
   "xporbtweaks.option.scale.desc": "Size of the orb. 0.30 is vanilla and the maximum, so orbs never stick out from behind walls.",
   "xporbtweaks.option.scale_shadow": "Scale Shadow",

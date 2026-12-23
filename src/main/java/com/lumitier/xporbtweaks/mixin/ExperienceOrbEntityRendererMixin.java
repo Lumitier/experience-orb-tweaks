@@ -1,6 +1,5 @@
 package com.lumitier.xporbtweaks.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.lumitier.xporbtweaks.XpOrbTweaks;
@@ -197,20 +196,5 @@ public class ExperienceOrbEntityRendererMixin {
 			f *= XpOrbTweaks.valueScaleFactor(entity.getValue());
 		}
 		state.shadowRadius *= f;
-	}
-
-	// ------------------------------------------------------------------
-	// Eigenleuchten: Vanilla addiert +7 auf das Blocklicht.
-	// ------------------------------------------------------------------
-
-	@ModifyExpressionValue(
-		method = "getBlockLight(Lnet/minecraft/entity/ExperienceOrbEntity;Lnet/minecraft/util/math/BlockPos;)I",
-		at = @At(value = "CONSTANT", args = "intValue=7")
-	)
-	private int xporbtweaks$glow(int original) {
-		if (!XpOrbTweaks.active()) {
-			return original;
-		}
-		return XpOrbTweaks.clampInt(XpOrbTweaks.glow, 0, XpOrbTweaks.VANILLA_GLOW);
 	}
 }
