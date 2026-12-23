@@ -86,7 +86,7 @@ public final class LumiLibCompat {
 				.intSlider("glow", 0, 15, 1,
 					() -> XpOrbTweaks.glow, v -> XpOrbTweaks.glow = v, 7)
 			.section("scale")
-				.slider("scale", 0.05F, 2.0F, 0.01F,
+				.slider("scale", 0.05F, XpOrbTweaks.VANILLA_SCALE, 0.01F,
 					() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v, 0.30F)
 				.toggle("scale_shadow",
 					() -> XpOrbTweaks.scaleShadow, v -> XpOrbTweaks.scaleShadow = v, true)
@@ -110,8 +110,8 @@ public final class LumiLibCompat {
 			.section("value")
 				.toggle("value_scale",
 					() -> XpOrbTweaks.valueScale, v -> XpOrbTweaks.valueScale = v, false)
-				.slider("value_scale_max", 1.0F, 5.0F, 0.1F,
-					() -> XpOrbTweaks.valueScaleMax, v -> XpOrbTweaks.valueScaleMax = v, 2.0F)
+				.slider("value_scale_min", XpOrbTweaks.VALUE_SCALE_LOW, 1.0F, 0.05F,
+					() -> XpOrbTweaks.valueScaleMin, v -> XpOrbTweaks.valueScaleMin = v, 0.4F)
 				.toggle("value_color",
 					() -> XpOrbTweaks.valueColor, v -> XpOrbTweaks.valueColor = v, false)
 				.color("value_color_high",

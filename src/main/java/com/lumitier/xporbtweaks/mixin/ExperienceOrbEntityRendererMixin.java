@@ -89,7 +89,7 @@ public class ExperienceOrbEntityRendererMixin {
 			original.call(matrices, x, y, z);
 			return;
 		}
-		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
+		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE);
 		original.call(matrices, s, s, s);
 	}
 
@@ -178,7 +178,7 @@ public class ExperienceOrbEntityRendererMixin {
 		float range = XpOrbTweaks.valueLabelRange;
 		if (XpOrbTweaks.active() && XpOrbTweaks.valueLabels
 				&& state.squaredDistanceToCamera <= range * range) {
-			float size = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
+			float size = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE);
 			if (XpOrbTweaks.valueScale) {
 				size *= XpOrbTweaks.valueScaleFactor(entity.getValue());
 			}
@@ -192,7 +192,7 @@ public class ExperienceOrbEntityRendererMixin {
 		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
 			return;
 		}
-		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F) / 0.3F;
+		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE) / 0.3F;
 		if (XpOrbTweaks.valueScale) {
 			f *= XpOrbTweaks.valueScaleFactor(entity.getValue());
 		}

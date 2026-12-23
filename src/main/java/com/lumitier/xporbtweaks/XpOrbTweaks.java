@@ -36,6 +36,19 @@ public final class XpOrbTweaks {
 	public static final int DEFAULT_COLOR       = 0x8000FF00;
 	public static final int DEFAULT_PULSE_COLOR = 0x80FFFF33;
 
+	/**
+	 * FAIR: NIE GROESSER ALS VANILLA.
+	 *
+	 * Eine Kugel mit viel XP konnte bis zu zehn Bloecke gross werden und
+	 * ragte dann um ganze Waende herum. Deshalb gehen die Groesse und die
+	 * Groesse nach Wert nur nach unten - auch bei Werten, die jemand von Hand
+	 * in die Datei schreibt.
+	 */
+	public static final float VANILLA_SCALE = 0.30F;
+
+	/** Kleinster Faktor, den "Groesse nach Wert" waehlen kann. */
+	public static final float VALUE_SCALE_LOW = 0.2F;
+
 	/** Mod global an/aus. */
 	public static volatile boolean enabled = true;
 
@@ -59,8 +72,8 @@ public final class XpOrbTweaks {
 	/** Eigenleuchten: Aufschlag auf das Blocklicht, 0..15. Vanilla ist 7. */
 	public static volatile int glow = 7;
 
-	/** Absolute Groesse. Vanilla ist 0.30. */
-	public static volatile float scale = 0.30F;
+	/** Absolute Groesse. Vanilla ist 0.30, das ist zugleich das Maximum. */
+	public static volatile float scale = VANILLA_SCALE;
 
 	/** Schatten mit der Groesse mitskalieren. */
 	public static volatile boolean scaleShadow = true;
@@ -97,11 +110,11 @@ public final class XpOrbTweaks {
 
 	public static final int DEFAULT_VALUE_COLOR = 0x80FF3300;
 
-	/** Grosse Kugeln zusaetzlich vergroessern. */
+	/** Kugeln mit wenig XP kleiner zeichnen. */
 	public static volatile boolean valueScale = false;
 
-	/** Maximaler Zusatzfaktor beim oberen Ende des Wertebereichs. */
-	public static volatile float valueScaleMax = 2.0F;
+	/** Faktor fuer eine Kugel mit fast keinem XP, wenn valueScale an ist. */
+	public static volatile float valueScaleMin = 0.4F;
 
 	/** Farbe nach XP-Wert einfaerben. */
 	public static volatile boolean valueColor = false;
@@ -130,10 +143,10 @@ public final class XpOrbTweaks {
 		return clamp(f, 0.0F, 1.0F);
 	}
 
-	/** Groessenfaktor nach Wert, 1.0 .. valueScaleMax. */
+	/** Groessenfaktor nach Wert, valueScaleMin .. 1.0. */
 	public static float valueScaleFactor(int value) {
-		float max = clamp(valueScaleMax, 1.0F, 5.0F);
-		return 1.0F + (max - 1.0F) * valueFraction(value);
+		float min = clamp(valueScaleMin, VALUE_SCALE_LOW, 1.0F);
+		return min + (1.0F - min) * valueFraction(value);
 	}
 
 	// ------------------------------------------------------------------
@@ -215,12 +228,12 @@ public final class XpOrbTweaks {
 
 	/** Alle Werte in gueltige Bereiche zwingen. */
 	public static void sanitize() {
-		scale          = clamp(scale, 0.05F, 2.0F);
+		scale          = clamp(scale, 0.05F, VANILLA_SCALE);
 		glow           = clampInt(glow, 0, 15);
 		pulseSpeed     = clampInt(pulseSpeed, 0, 50);
 		rainbowOpacity = clampInt(rainbowOpacity, 0, 255);
 		rainbowSpeed   = clampInt(rainbowSpeed, 1, 50);
-		valueScaleMax  = clamp(valueScaleMax, 1.0F, 5.0F);
+		valueScaleMin  = clamp(valueScaleMin, VALUE_SCALE_LOW, 1.0F);
 		valueMax       = clampInt(valueMax, 10, 100000);
 		valueLabelRange = clamp(valueLabelRange, 2.0F, 32.0F);
 	}
@@ -240,7 +253,7 @@ public final class XpOrbTweaks {
 		boolean enabled = true;
 		boolean renderOrbs = true;
 		int glow = 7;
-		float scale = 0.30F;
+		float scale = VANILLA_SCALE;
 		boolean scaleShadow = true;
 		boolean shouldPulse = true;
 		int pulseSpeed = 10;
@@ -250,7 +263,7 @@ public final class XpOrbTweaks {
 		int rainbowOpacity = 255;
 		int rainbowSpeed = 10;
 		boolean valueScale = false;
-		float valueScaleMax = 2.0F;
+		float valueScaleMin = 0.4F;
 		boolean valueColor = false;
 		int valueColorHigh = DEFAULT_VALUE_COLOR;
 		int valueMax = 2477;
@@ -278,7 +291,7 @@ public final class XpOrbTweaks {
 						rainbowOpacity = d.rainbowOpacity;
 						rainbowSpeed   = d.rainbowSpeed;
 						valueScale     = d.valueScale;
-						valueScaleMax  = d.valueScaleMax;
+						valueScaleMin  = d.valueScaleMin;
 						valueColor     = d.valueColor;
 						valueColorHigh = d.valueColorHigh;
 						valueMax       = d.valueMax;
@@ -313,7 +326,7 @@ public final class XpOrbTweaks {
 			d.rainbowOpacity = rainbowOpacity;
 			d.rainbowSpeed   = rainbowSpeed;
 			d.valueScale     = valueScale;
-			d.valueScaleMax  = valueScaleMax;
+			d.valueScaleMin  = valueScaleMin;
 			d.valueColor     = valueColor;
 			d.valueColorHigh = valueColorHigh;
 			d.valueMax       = valueMax;

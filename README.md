@@ -16,7 +16,8 @@ colour, or both.
 
 ## Features
 
-- **Size, opacity and self-illumination** fully adjustable
+- **Opacity and self-illumination** fully adjustable, **size** from tiny up to
+  vanilla
 - **Two colour pickers with hex input** — a base colour and a pulse colour,
   with a fade in between
 - **Rainbow mode** with its own speed and opacity
@@ -40,13 +41,24 @@ Every setting applies instantly, no restart needed.
 | | Pulse Settings | Should pulse, pulse speed |
 | | Color Settings | Color, pulse color |
 | | Rainbow Settings | Rainbow, opacity, speed |
-| | XP Value Settings | Scale by value, color by value, max value |
+| | XP Value Settings | Scale by value, low XP size, color by value, max value |
 
 Available in **English** and **German** — the screen follows your game
 language.
 
 Settings live in `config/xporbtweaks.json`. Invalid values are clamped to
 valid ranges on load, and a broken file falls back to the defaults.
+
+## Fair by design
+
+Orbs only get **smaller** than vanilla, never bigger. A big orb could stick out
+from behind a wall and give away a fight or a grinder, so the mod doesn't allow
+it – not even for values typed into the config file.
+
+"Scale by value" works the same way: orbs with little XP are drawn smaller, big
+ones keep their normal size. The XP number never shows through walls.
+
+The mod doesn't merge orbs. It only changes how they look.
 
 ## Working with Clumps
 

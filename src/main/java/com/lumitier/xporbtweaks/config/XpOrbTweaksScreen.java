@@ -119,7 +119,7 @@ public final class XpOrbTweaksScreen {
 
 				.group(OptionGroup.createBuilder()
 					.name(Text.translatable("xporbtweaks.group.scale"))
-					.option(slider("scale", 0.30F, 0.05F, 2.0F, 0.01F,
+					.option(slider("scale", 0.30F, 0.05F, XpOrbTweaks.VANILLA_SCALE, 0.01F,
 						() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v))
 					.option(toggle("scale_shadow", true,
 						() -> XpOrbTweaks.scaleShadow, v -> XpOrbTweaks.scaleShadow = v))
@@ -155,8 +155,8 @@ public final class XpOrbTweaksScreen {
 					.name(Text.translatable("xporbtweaks.group.value"))
 					.option(toggle("value_scale", false,
 						() -> XpOrbTweaks.valueScale, v -> XpOrbTweaks.valueScale = v))
-					.option(slider("value_scale_max", 2.0F, 1.0F, 5.0F, 0.1F,
-						() -> XpOrbTweaks.valueScaleMax, v -> XpOrbTweaks.valueScaleMax = v))
+					.option(slider("value_scale_min", 0.4F, XpOrbTweaks.VALUE_SCALE_LOW, 1.0F, 0.05F,
+						() -> XpOrbTweaks.valueScaleMin, v -> XpOrbTweaks.valueScaleMin = v))
 					.option(toggle("value_color", false,
 						() -> XpOrbTweaks.valueColor, v -> XpOrbTweaks.valueColor = v))
 					.option(colorPicker("value_color_high", XpOrbTweaks.DEFAULT_VALUE_COLOR,
