@@ -89,6 +89,9 @@ Deskriptoren.
 
 ## Die Clumps-Luecke
 
+> Seit 2.4.0-beta.4 ist alles nach XP-Wert raus (Fairness, siehe README).
+> Der Abschnitt hier ist nur noch Geschichte.
+
 `ExperienceOrbEntity.getOrbSize()` liefert ab **2477 XP** immer Stufe 10.
 Clumps verschmilzt beliebig viele Kugeln zu einer und ruft `setValue(Summe)`
 auf — ein Clump mit 50.000 XP ist also von einem mit 2.477 nicht zu

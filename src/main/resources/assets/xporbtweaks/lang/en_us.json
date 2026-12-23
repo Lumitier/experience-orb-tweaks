@@ -28,16 +28,5 @@
   "xporbtweaks.option.rainbow_opacity": "Rainbow Opacity",
   "xporbtweaks.option.rainbow_opacity.desc": "Opacity used while Rainbow is on. 255 is fully solid.",
   "xporbtweaks.option.rainbow_speed": "Rainbow Speed",
-  "xporbtweaks.option.rainbow_speed.desc": "How fast the rainbow cycles. 10 is roughly one full turn every five seconds.",
-  "xporbtweaks.group.value": "XP Value Settings",
-  "xporbtweaks.option.value_scale": "Scale By Value",
-  "xporbtweaks.option.value_scale.desc": "Draw orbs with little XP smaller. The more XP, the closer to normal size — none gets bigger than normal.",
-  "xporbtweaks.option.value_scale_min": "Low XP Size",
-  "xporbtweaks.option.value_scale_min.desc": "How small an orb with almost no XP is drawn. 0.4 means 40% of the normal size; at Max Value it is back to normal.",
-  "xporbtweaks.option.value_color": "Color By Value",
-  "xporbtweaks.option.value_color.desc": "Blend the orb towards High Value Color the more XP it carries. Lets you tell a big clump from a small one at a glance.",
-  "xporbtweaks.option.value_color_high": "High Value Color",
-  "xporbtweaks.option.value_color_high.desc": "The color an orb reaches at Max Value. The alpha channel blends in too.",
-  "xporbtweaks.option.value_max": "Max Value",
-  "xporbtweaks.option.value_max.desc": "The XP amount that counts as the top of the scale. 2477 is vanilla's cap; raise it if Clumps regularly builds bigger orbs. The scale is logarithmic."
+  "xporbtweaks.option.rainbow_speed.desc": "How fast the rainbow cycles. 10 is roughly one full turn every five seconds."
 }

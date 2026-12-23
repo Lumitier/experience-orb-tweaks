@@ -105,17 +105,6 @@ public final class LumiLibCompat {
 					() -> XpOrbTweaks.rainbowOpacity, v -> XpOrbTweaks.rainbowOpacity = v, 255)
 				.intSlider("rainbow_speed", 1, 50, 1,
 					() -> XpOrbTweaks.rainbowSpeed, v -> XpOrbTweaks.rainbowSpeed = v, 10)
-			.section("value")
-				.toggle("value_scale",
-					() -> XpOrbTweaks.valueScale, v -> XpOrbTweaks.valueScale = v, false)
-				.slider("value_scale_min", XpOrbTweaks.VALUE_SCALE_LOW, 1.0F, 0.05F,
-					() -> XpOrbTweaks.valueScaleMin, v -> XpOrbTweaks.valueScaleMin = v, 0.4F)
-				.toggle("value_color",
-					() -> XpOrbTweaks.valueColor, v -> XpOrbTweaks.valueColor = v, false)
-				.color("value_color_high",
-					() -> XpOrbTweaks.valueColorHigh, v -> XpOrbTweaks.valueColorHigh = v, XpOrbTweaks.DEFAULT_VALUE_COLOR)
-				.intSlider("value_max", 10, 100000, 10,
-					() -> XpOrbTweaks.valueMax, v -> XpOrbTweaks.valueMax = v, 2477)
 			.save(XpOrbTweaks::save)
 			.build();
 	}

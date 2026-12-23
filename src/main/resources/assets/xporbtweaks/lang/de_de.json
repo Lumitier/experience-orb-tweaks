@@ -28,16 +28,5 @@
   "xporbtweaks.option.rainbow_opacity": "Regenbogen-Deckkraft",
   "xporbtweaks.option.rainbow_opacity.desc": "Deckkraft im Regenbogenmodus. 255 ist vollständig massiv.",
   "xporbtweaks.option.rainbow_speed": "Regenbogengeschwindigkeit",
-  "xporbtweaks.option.rainbow_speed.desc": "Wie schnell der Regenbogen durchläuft. 10 ist ungefähr eine volle Runde alle fünf Sekunden.",
-  "xporbtweaks.group.value": "XP-Wert",
-  "xporbtweaks.option.value_scale": "Größe nach Wert",
-  "xporbtweaks.option.value_scale.desc": "Kugeln mit wenig XP kleiner zeichnen. Je mehr XP, desto näher an der normalen Größe — größer als normal wird keine.",
-  "xporbtweaks.option.value_scale_min": "Größe bei wenig XP",
-  "xporbtweaks.option.value_scale_min.desc": "Wie klein eine Kugel mit fast keinem XP gezeichnet wird. 0.4 heißt 40 % der normalen Größe, beim Maximalwert ist sie wieder normal groß.",
-  "xporbtweaks.option.value_color": "Farbe nach Wert",
-  "xporbtweaks.option.value_color.desc": "Blendet die Kugel zur Farbe für hohe Werte, je mehr XP sie trägt. Damit erkennst du einen großen Clump sofort.",
-  "xporbtweaks.option.value_color_high": "Farbe für hohe Werte",
-  "xporbtweaks.option.value_color_high.desc": "Die Farbe, die eine Kugel beim Maximalwert erreicht. Der Alphakanal wird mitgeblendet.",
-  "xporbtweaks.option.value_max": "Maximalwert",
-  "xporbtweaks.option.value_max.desc": "Die XP-Menge, die als oberes Ende der Skala gilt. 2477 ist Vanillas Deckel; höher setzen, wenn Clumps regelmäßig größere Kugeln baut. Die Skala ist logarithmisch."
+  "xporbtweaks.option.rainbow_speed.desc": "Wie schnell der Regenbogen durchläuft. 10 ist ungefähr eine volle Runde alle fünf Sekunden."
 }

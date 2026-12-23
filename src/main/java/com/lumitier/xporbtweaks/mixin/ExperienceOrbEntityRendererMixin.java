@@ -3,7 +3,6 @@ package com.lumitier.xporbtweaks.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.lumitier.xporbtweaks.XpOrbTweaks;
-import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
@@ -119,28 +118,17 @@ public class ExperienceOrbEntityRendererMixin {
 		final float v1 = (tile / 4 * 16 + 16) / 64.0F;
 		final int light = state.light;
 
-		final int value = ((XpOrbValueHolder) state).xporbtweaks$getValue();
-
-		final int argb = XpOrbTweaks.resolveColor(state.age, value);
+		final int argb = XpOrbTweaks.resolveColor(state.age);
 		final int ca = (argb >>> 24) & 0xFF;
 		final int cr = (argb >> 16)  & 0xFF;
 		final int cg = (argb >> 8)   & 0xFF;
 		final int cb = argb          & 0xFF;
 
-		// Groesse nach XP-Wert. Nicht ueber matrixStack.scale, weil der Aufruf
-		// vor submitCustom liegt und dort der RenderState nicht vorliegt -
-		// stattdessen direkt an den Eckpunkten, um die Quadmitte (0, 0.25).
-		final float g = XpOrbTweaks.valueScale ? XpOrbTweaks.valueScaleFactor(value) : 1.0F;
-		final float x0 = -0.5F * g;
-		final float x1 =  0.5F * g;
-		final float y0 = 0.25F + (-0.25F - 0.25F) * g;
-		final float y1 = 0.25F + ( 0.75F - 0.25F) * g;
-
 		original.call(self, submitMatrices, layer, (OrderedRenderCommandQueue.Custom) (entry, consumer) -> {
-			xporbtweaks$vertex(consumer, entry, x0, y0, cr, cg, cb, ca, u0, v1, light);
-			xporbtweaks$vertex(consumer, entry, x1, y0, cr, cg, cb, ca, u1, v1, light);
-			xporbtweaks$vertex(consumer, entry, x1, y1, cr, cg, cb, ca, u1, v0, light);
-			xporbtweaks$vertex(consumer, entry, x0, y1, cr, cg, cb, ca, u0, v0, light);
+			xporbtweaks$vertex(consumer, entry, -0.5F, -0.25F, cr, cg, cb, ca, u0, v1, light);
+			xporbtweaks$vertex(consumer, entry, 0.5F, -0.25F, cr, cg, cb, ca, u1, v1, light);
+			xporbtweaks$vertex(consumer, entry, 0.5F, 0.75F, cr, cg, cb, ca, u1, v0, light);
+			xporbtweaks$vertex(consumer, entry, -0.5F, 0.75F, cr, cg, cb, ca, u0, v0, light);
 		});
 	}
 
@@ -168,17 +156,10 @@ public class ExperienceOrbEntityRendererMixin {
 	)
 	private void xporbtweaks$updateState(ExperienceOrbEntity entity, ExperienceOrbEntityRenderState state,
 	                                     float tickDelta, CallbackInfo ci) {
-		// Den echten XP-Wert mitfuehren. VALUE ist TrackedData, also auch auf
-		// dem Client korrekt - auch bei einem von Clumps verschmolzenen Orb.
-		((XpOrbValueHolder) state).xporbtweaks$setValue(entity.getValue());
-
 		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
 			return;
 		}
 		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE) / 0.3F;
-		if (XpOrbTweaks.valueScale) {
-			f *= XpOrbTweaks.valueScaleFactor(entity.getValue());
-		}
 		state.shadowRadius *= f;
 	}
 }

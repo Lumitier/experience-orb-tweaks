@@ -3,7 +3,7 @@
   "id": "xporbtweaks",
   "version": "${version}",
   "name": "Experience Orb Tweaks",
-  "description": "Client-side customization of experience orbs: size, colors, pulse, opacity - plus value-based texture tiers so merged orbs stay distinguishable.",
+  "description": "Client-side customization of experience orbs: size, colors, pulse and opacity. Never bigger than vanilla.",
   "authors": [
     "Lumitier"
   ],

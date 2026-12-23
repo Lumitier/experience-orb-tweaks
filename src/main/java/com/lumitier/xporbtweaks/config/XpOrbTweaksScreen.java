@@ -149,20 +149,6 @@ public final class XpOrbTweaksScreen {
 						() -> XpOrbTweaks.rainbowSpeed, v -> XpOrbTweaks.rainbowSpeed = v))
 					.build())
 
-				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.value"))
-					.option(toggle("value_scale", false,
-						() -> XpOrbTweaks.valueScale, v -> XpOrbTweaks.valueScale = v))
-					.option(slider("value_scale_min", 0.4F, XpOrbTweaks.VALUE_SCALE_LOW, 1.0F, 0.05F,
-						() -> XpOrbTweaks.valueScaleMin, v -> XpOrbTweaks.valueScaleMin = v))
-					.option(toggle("value_color", false,
-						() -> XpOrbTweaks.valueColor, v -> XpOrbTweaks.valueColor = v))
-					.option(colorPicker("value_color_high", XpOrbTweaks.DEFAULT_VALUE_COLOR,
-						() -> XpOrbTweaks.valueColorHigh, v -> XpOrbTweaks.valueColorHigh = v))
-					.option(intSlider("value_max", 2477, 10, 100000, 10,
-						() -> XpOrbTweaks.valueMax, v -> XpOrbTweaks.valueMax = v))
-					.build())
-
 				.build())
 
 			.save(XpOrbTweaks::save)

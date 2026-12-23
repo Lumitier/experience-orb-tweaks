@@ -40,14 +40,15 @@ public final class XpOrbTweaks {
 	 * FAIR: NIE GROESSER ALS VANILLA.
 	 *
 	 * Eine Kugel mit viel XP konnte bis zu zehn Bloecke gross werden und
-	 * ragte dann um ganze Waende herum. Deshalb gehen die Groesse und die
-	 * Groesse nach Wert nur nach unten - auch bei Werten, die jemand von Hand
-	 * in die Datei schreibt.
+	 * ragte dann um ganze Waende herum. Deshalb geht die Groesse
+	 * nur nach unten - auch bei Werten, die jemand von Hand in die Datei
+	 * schreibt.
+	 *
+	 * Und alle Kugeln sehen gleich eingestellt aus: Zahl, Groesse und Farbe
+	 * nach XP-Wert sind raus, weil man damit mehr ablesen konnte als in
+	 * Vanilla. Bitte nicht wieder einbauen.
 	 */
 	public static final float VANILLA_SCALE = 0.30F;
-
-	/** Kleinster Faktor, den "Groesse nach Wert" waehlen kann. */
-	public static final float VALUE_SCALE_LOW = 0.2F;
 
 	/** Mod global an/aus. */
 	public static volatile boolean enabled = true;
@@ -97,50 +98,6 @@ public final class XpOrbTweaks {
 	public static volatile int rainbowSpeed = 10;
 
 	// ------------------------------------------------------------------
-	// Wertabhaengige Darstellung (die Clumps-Luecke)
-	//
-	// getOrbSize() liefert ab 2477 XP immer Stufe 10. Mit Clumps traegt eine
-	// einzelne Kugel beliebig viel XP, sieht aber ab dieser Grenze immer gleich
-	// aus. Beides hier haengt am echten Wert statt an der Texturstufe und
-	// funktioniert deshalb auch ohne Clumps - nur faellt es ohne kaum auf.
-	// ------------------------------------------------------------------
-
-	public static final int DEFAULT_VALUE_COLOR = 0x80FF3300;
-
-	/** Kugeln mit wenig XP kleiner zeichnen. */
-	public static volatile boolean valueScale = false;
-
-	/** Faktor fuer eine Kugel mit fast keinem XP, wenn valueScale an ist. */
-	public static volatile float valueScaleMin = 0.4F;
-
-	/** Farbe nach XP-Wert einfaerben. */
-	public static volatile boolean valueColor = false;
-
-	/** Zielfarbe am oberen Ende des Wertebereichs. */
-	public static volatile int valueColorHigh = DEFAULT_VALUE_COLOR;
-
-	/** Wert, ab dem das obere Ende erreicht ist. 2477 ist Vanillas Deckel. */
-	public static volatile int valueMax = 2477;
-
-	/** 0..1, wie weit eine Kugel im konfigurierten Wertebereich liegt. */
-	public static float valueFraction(int value) {
-		int max = clampInt(valueMax, 10, 100000);
-		if (value <= 0) {
-			return 0.0F;
-		}
-		// Logarithmisch: XP-Mengen wachsen exponentiell, linear waere die
-		// Skala schon bei einem mittelgrossen Clump am Anschlag.
-		float f = (float) (Math.log1p(value) / Math.log1p(max));
-		return clamp(f, 0.0F, 1.0F);
-	}
-
-	/** Groessenfaktor nach Wert, valueScaleMin .. 1.0. */
-	public static float valueScaleFactor(int value) {
-		float min = clamp(valueScaleMin, VALUE_SCALE_LOW, 1.0F);
-		return min + (1.0F - min) * valueFraction(value);
-	}
-
-	// ------------------------------------------------------------------
 	// Farbberechnung fuer den Renderer
 	// ------------------------------------------------------------------
 
@@ -180,26 +137,18 @@ public final class XpOrbTweaks {
 	 *
 	 * Reihenfolge: Regenbogen schlaegt Pulsieren, Pulsieren schlaegt Grundfarbe.
 	 */
-	public static int resolveColor(float age, int value) {
-		int base;
+	public static int resolveColor(float age) {
 		if (rainbow) {
-			base = (clampInt(rainbowOpacity, 0, 255) << 24) | rainbowRgb();
-		} else {
-			int sp = clampInt(pulseSpeed, 0, 50);
-			if (!shouldPulse || sp == 0) {
-				base = color;
-			} else {
-				// Vanilla: age / 2.0F. pulseSpeed 10 trifft das exakt.
-				float divisor = 20.0F / sp;
-				float t = ((float) Math.sin(age / divisor) + 1.0F) * 0.5F;
-				base = lerpArgb(color, pulseColor, t);
-			}
+			return (clampInt(rainbowOpacity, 0, 255) << 24) | rainbowRgb();
 		}
-
-		if (valueColor) {
-			base = lerpArgb(base, valueColorHigh, valueFraction(value));
+		int sp = clampInt(pulseSpeed, 0, 50);
+		if (!shouldPulse || sp == 0) {
+			return color;
 		}
-		return base;
+		// Vanilla: age / 2.0F. pulseSpeed 10 trifft das exakt.
+		float divisor = 20.0F / sp;
+		float t = ((float) Math.sin(age / divisor) + 1.0F) * 0.5F;
+		return lerpArgb(color, pulseColor, t);
 	}
 
 	// ------------------------------------------------------------------
@@ -223,8 +172,6 @@ public final class XpOrbTweaks {
 		pulseSpeed     = clampInt(pulseSpeed, 0, 50);
 		rainbowOpacity = clampInt(rainbowOpacity, 0, 255);
 		rainbowSpeed   = clampInt(rainbowSpeed, 1, 50);
-		valueScaleMin  = clamp(valueScaleMin, VALUE_SCALE_LOW, 1.0F);
-		valueMax       = clampInt(valueMax, 10, 100000);
 	}
 
 	// ------------------------------------------------------------------
@@ -250,11 +197,6 @@ public final class XpOrbTweaks {
 		boolean rainbow = false;
 		int rainbowOpacity = 255;
 		int rainbowSpeed = 10;
-		boolean valueScale = false;
-		float valueScaleMin = 0.4F;
-		boolean valueColor = false;
-		int valueColorHigh = DEFAULT_VALUE_COLOR;
-		int valueMax = 2477;
 	}
 
 	public static void load() {
@@ -275,11 +217,6 @@ public final class XpOrbTweaks {
 						rainbow        = d.rainbow;
 						rainbowOpacity = d.rainbowOpacity;
 						rainbowSpeed   = d.rainbowSpeed;
-						valueScale     = d.valueScale;
-						valueScaleMin  = d.valueScaleMin;
-						valueColor     = d.valueColor;
-						valueColorHigh = d.valueColorHigh;
-						valueMax       = d.valueMax;
 					}
 				}
 			}
@@ -307,11 +244,6 @@ public final class XpOrbTweaks {
 			d.rainbow        = rainbow;
 			d.rainbowOpacity = rainbowOpacity;
 			d.rainbowSpeed   = rainbowSpeed;
-			d.valueScale     = valueScale;
-			d.valueScaleMin  = valueScaleMin;
-			d.valueColor     = valueColor;
-			d.valueColorHigh = valueColorHigh;
-			d.valueMax       = valueMax;
 			try (Writer w = Files.newBufferedWriter(p)) {
 				GSON.toJson(d, w);
 			}
