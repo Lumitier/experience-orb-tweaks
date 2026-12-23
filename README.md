@@ -56,7 +56,7 @@ from behind a wall and give away a fight or a grinder, so the mod doesn't allow
 it – not even for values typed into the config file.
 
 "Scale by value" works the same way: orbs with little XP are drawn smaller, big
-ones keep their normal size. The XP number never shows through walls.
+ones keep their normal size. There is no XP number above orbs either.
 
 The mod doesn't merge orbs. It only changes how they look.
 
