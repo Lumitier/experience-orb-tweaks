@@ -6,12 +6,11 @@ shadow. Purely visual, never bigger than vanilla.
 
 ## Features
 
-- **Opacity** fully adjustable, **size** from tiny up to vanilla
+- **Opacity** and **size**, each from half of vanilla up to vanilla
 - **Two colour pickers with hex input** — a base colour and a pulse colour,
   with a fade in between
-- **Rainbow mode** with its own speed and opacity
+- **Rainbow mode** with its own speed
 - **Scale the shadow** with the orb, or keep it at vanilla size
-- **Hide orbs entirely**
 - Purely client-side: works on any server, no gameplay changes, no network
   packets
 
@@ -23,11 +22,10 @@ Every setting applies instantly, no restart needed.
 | Tab | Group | Options |
 |---|---|---|
 | General | — | Mod on/off |
-| Experience Orbs | General Settings | Render orbs |
-| | Scale Settings | Scale, scale shadow |
+| Experience Orbs | Scale Settings | Scale, scale shadow |
 | | Pulse Settings | Should pulse, pulse speed |
-| | Color Settings | Color, pulse color |
-| | Rainbow Settings | Rainbow, opacity, speed |
+| | Color Settings | Color, pulse color, opacity |
+| | Rainbow Settings | Rainbow, speed |
 
 Available in **English** and **German** — the screen follows your game
 language.
@@ -41,6 +39,10 @@ Orbs only get **smaller** than vanilla, never bigger, and glow exactly as much
 as in vanilla. A big orb could stick out
 from behind a wall and give away a fight or a grinder, so the mod doesn't allow
 it – not even for values typed into the config file.
+
+Orbs can't be hidden, and they never get smaller or fainter than half of
+vanilla: a clear view through a pile of orbs would be an advantage too. They
+also never get more solid than vanilla.
 
 Every orb gets the same settings. There is no XP number and no size or colour by
 value, because that would tell you more than other players can see.

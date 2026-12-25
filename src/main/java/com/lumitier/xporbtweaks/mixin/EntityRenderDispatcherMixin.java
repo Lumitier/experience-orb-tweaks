@@ -26,7 +26,7 @@ public abstract class EntityRenderDispatcherMixin {
 	)
 	private float xporbtweaks$shadowScale(float original, EntityRenderState state) {
 		if (state instanceof ExperienceOrbEntityRenderState && XpOrbTweaks.active() && XpOrbTweaks.scaleShadow) {
-			return original * XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE) / XpOrbTweaks.VANILLA_SCALE;
+			return original * XpOrbTweaks.clamp(XpOrbTweaks.scale, XpOrbTweaks.MIN_SCALE, XpOrbTweaks.VANILLA_SCALE) / XpOrbTweaks.VANILLA_SCALE;
 		}
 		return original;
 	}
