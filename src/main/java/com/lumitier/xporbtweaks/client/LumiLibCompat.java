@@ -81,10 +81,8 @@ public final class LumiLibCompat {
 			.section("general")
 				.toggle("mod_enabled",
 					() -> XpOrbTweaks.enabled, v -> XpOrbTweaks.enabled = v, true)
-				.toggle("render_orbs",
-					() -> XpOrbTweaks.renderOrbs, v -> XpOrbTweaks.renderOrbs = v, true)
 			.section("scale")
-				.slider("scale", 0.05F, XpOrbTweaks.VANILLA_SCALE, 0.01F,
+				.slider("scale", XpOrbTweaks.MIN_SCALE, XpOrbTweaks.VANILLA_SCALE, 0.01F,
 					() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v, 0.30F)
 				.toggle("scale_shadow",
 					() -> XpOrbTweaks.scaleShadow, v -> XpOrbTweaks.scaleShadow = v, true)
@@ -94,18 +92,40 @@ public final class LumiLibCompat {
 				.intSlider("pulse_speed", 0, 50, 1,
 					() -> XpOrbTweaks.pulseSpeed, v -> XpOrbTweaks.pulseSpeed = v, 10)
 			.section("color")
-				.color("color",
-					() -> XpOrbTweaks.color, v -> XpOrbTweaks.color = v, XpOrbTweaks.DEFAULT_COLOR)
-				.color("pulse_color",
-					() -> XpOrbTweaks.pulseColor, v -> XpOrbTweaks.pulseColor = v, XpOrbTweaks.DEFAULT_PULSE_COLOR)
+				.row(colour("color", () -> XpOrbTweaks.color, v -> XpOrbTweaks.color = v),
+					() -> XpOrbTweaks.color = XpOrbTweaks.DEFAULT_COLOR,
+					() -> XpOrbTweaks.color == XpOrbTweaks.DEFAULT_COLOR)
+				.row(colour("pulse_color", () -> XpOrbTweaks.pulseColor, v -> XpOrbTweaks.pulseColor = v),
+					() -> XpOrbTweaks.pulseColor = XpOrbTweaks.DEFAULT_PULSE_COLOR,
+					() -> XpOrbTweaks.pulseColor == XpOrbTweaks.DEFAULT_PULSE_COLOR)
+				.intSlider("opacity", XpOrbTweaks.MIN_OPACITY, XpOrbTweaks.MAX_OPACITY, 5,
+					() -> XpOrbTweaks.opacity, v -> XpOrbTweaks.opacity = v, XpOrbTweaks.MAX_OPACITY)
 			.section("rainbow")
 				.toggle("rainbow",
 					() -> XpOrbTweaks.rainbow, v -> XpOrbTweaks.rainbow = v, false)
-				.intSlider("rainbow_opacity", 0, 255, 1,
-					() -> XpOrbTweaks.rainbowOpacity, v -> XpOrbTweaks.rainbowOpacity = v, 255)
 				.intSlider("rainbow_speed", 1, 50, 1,
 					() -> XpOrbTweaks.rainbowSpeed, v -> XpOrbTweaks.rainbowSpeed = v, 10)
 			.save(XpOrbTweaks::save)
 			.build();
+	}
+
+	/**
+	 * Farbe ohne Deckkraftbalken - die Deckkraft hat ihren eigenen Regler.
+	 * opaque() gibt es erst seit LumiLib 2.4.0-beta.3 und wird deshalb ueber
+	 * den Namen gerufen; fehlt es, bleibt der Balken da und wirkt nur nicht.
+	 */
+	private static SettingsPage.Colour colour(String id, java.util.function.IntSupplier getter,
+	                                          java.util.function.IntConsumer setter) {
+		String key = "xporbtweaks.option." + id;
+		SettingsPage.Colour c = new SettingsPage.Colour(
+			Component.translatable(key), Component.translatable(key + ".desc"),
+			() -> getter.getAsInt() | 0xFF000000,
+			v -> setter.accept((v & 0xFFFFFF) | (XpOrbTweaks.DEFAULT_COLOR & 0xFF000000)));
+		try {
+			SettingsPage.Colour.class.getMethod("opaque").invoke(c);
+		} catch (ReflectiveOperationException e) {
+			// aelteres LumiLib
+		}
+		return c;
 	}
 }
