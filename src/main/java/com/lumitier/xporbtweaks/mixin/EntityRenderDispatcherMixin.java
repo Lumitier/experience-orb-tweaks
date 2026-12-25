@@ -1,7 +1,7 @@
 package com.lumitier.xporbtweaks.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
+import com.lumitier.xporbtweaks.XpOrbTweaks;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState;
@@ -25,8 +25,8 @@ public abstract class EntityRenderDispatcherMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;getShadowRadius(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)F")
 	)
 	private float xporbtweaks$shadowScale(float original, EntityRenderState state) {
-		if (state instanceof ExperienceOrbRenderState s) {
-			return original * ((XpOrbValueHolder) s).xporbtweaks$getShadowScale();
+		if (state instanceof ExperienceOrbRenderState && XpOrbTweaks.active() && XpOrbTweaks.scaleShadow) {
+			return original * XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE) / XpOrbTweaks.VANILLA_SCALE;
 		}
 		return original;
 	}

@@ -49,7 +49,6 @@ Vier Eingriffe in `net.minecraft.client.render.entity.ExperienceOrbEntityRendere
 | `@ModifyArgs` | `MatrixStack.scale(FFF)` in `render` | Groesse |
 | `@Redirect` | `OrderedRenderCommandQueue.submitCustom(...)` in `render` | Farbe, Deckkraft, Groesse nach Wert |
 | `@Inject` RETURN | `updateRenderState` | XP-Wert in den State, Schattengroesse |
-| `@ModifyConstant` intValue=7 | `getBlockLight` | Eigenleuchten |
 
 ### `ExperienceOrbEntityRenderStateMixin`
 
@@ -89,6 +88,9 @@ mehrdeutig und laesst den Start crashen. Deshalb stehen ueberall die vollen
 Deskriptoren.
 
 ## Die Clumps-Luecke
+
+> Seit 2.4.0-beta.4 ist alles nach XP-Wert raus (Fairness, siehe README).
+> Der Abschnitt hier ist nur noch Geschichte.
 
 `ExperienceOrbEntity.getOrbSize()` liefert ab **2477 XP** immer Stufe 10.
 Clumps verschmilzt beliebig viele Kugeln zu einer und ruft `setValue(Summe)`

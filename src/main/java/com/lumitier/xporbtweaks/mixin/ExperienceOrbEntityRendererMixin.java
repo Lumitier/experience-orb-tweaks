@@ -1,17 +1,14 @@
 package com.lumitier.xporbtweaks.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.lumitier.xporbtweaks.XpOrbTweaks;
-import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.entity.ExperienceOrbRenderer;
 import net.minecraft.client.renderer.entity.state.ExperienceOrbRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.world.entity.ExperienceOrb;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -88,7 +85,7 @@ public class ExperienceOrbEntityRendererMixin {
 			original.call(matrices, x, y, z);
 			return;
 		}
-		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
+		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE);
 		original.call(matrices, s, s, s);
 	}
 
@@ -98,7 +95,7 @@ public class ExperienceOrbEntityRendererMixin {
 	// 1.21.8 zeichnet noch direkt: render() ruft viermal die private
 	// statische vertex(...) mit fester Farbe (rot/blau pulsierend, gruen
 	// 255, Deckkraft 128). Jeder dieser Aufrufe wird hier ersetzt - Lage,
-	// Textur und Licht kommen von Vanilla, Farbe und Groesse von uns.
+	// Textur und Licht kommen von Vanilla, Farbe von uns.
 	// Alles drumherum (push, Kameraausrichtung, scale, pop, Schatten)
 	// bleibt Vanilla.
 	// ------------------------------------------------------------------
@@ -117,15 +114,9 @@ public class ExperienceOrbEntityRendererMixin {
 			original.call(consumer, entry, x, y, red, green, blue, u, v, light);
 			return;
 		}
-		final int value = ((XpOrbValueHolder) state).xporbtweaks$getValue();
-		final int argb = XpOrbTweaks.resolveColor(state.ageInTicks, value);
+		final int argb = XpOrbTweaks.resolveColor(state.ageInTicks);
 
-		// Groesse nach XP-Wert, um die Quadmitte (0, 0.25).
-		final float g = XpOrbTweaks.valueScale ? XpOrbTweaks.valueScaleFactor(value) : 1.0F;
-		float sx = x * g;
-		float sy = 0.25F + (y - 0.25F) * g;
-
-		xporbtweaks$vertex(consumer, entry, sx, sy,
+		xporbtweaks$vertex(consumer, entry, x, y,
 			(argb >> 16) & 0xFF, (argb >> 8) & 0xFF, argb & 0xFF, (argb >>> 24) & 0xFF,
 			u, v, light);
 	}
@@ -141,64 +132,5 @@ public class ExperienceOrbEntityRendererMixin {
 			.setOverlay(OverlayTexture.NO_OVERLAY)
 			.setLight(light)
 			.setNormal(entry, 0.0F, 1.0F, 0.0F);
-	}
-
-	// ------------------------------------------------------------------
-	// Schatten mitskalieren. shadowRadius liegt im RenderState und wird in
-	// updateRenderState aus dem Renderer uebernommen - danach greifen wir zu.
-	// ------------------------------------------------------------------
-
-	@Inject(
-		method = "extractRenderState(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;F)V",
-		at = @At("RETURN")
-	)
-	private void xporbtweaks$updateState(ExperienceOrb entity, ExperienceOrbRenderState state,
-	                                     float tickDelta, CallbackInfo ci) {
-		// Den echten XP-Wert mitfuehren. VALUE ist TrackedData, also auch auf
-		// dem Client korrekt - auch bei einem von Clumps verschmolzenen Orb.
-		((XpOrbValueHolder) state).xporbtweaks$setValue(entity.getValue());
-		// Der RenderState wird wiederverwendet - Faktor immer neu setzen.
-		((XpOrbValueHolder) state).xporbtweaks$setShadowScale(1.0F);
-
-		// Wert ueber der Kugel. Vanilla zeichnet ihn: render() ruft am Ende
-		// super.render(), und das zeichnet displayName an nameLabelPos.
-		float range = XpOrbTweaks.valueLabelRange;
-		if (XpOrbTweaks.active() && XpOrbTweaks.valueLabels
-				&& state.distanceToCameraSq <= range * range) {
-			float size = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
-			if (XpOrbTweaks.valueScale) {
-				size *= XpOrbTweaks.valueScaleFactor(entity.getValue());
-			}
-			state.nameTag = net.minecraft.network.chat.Component.literal("+" + entity.getValue())
-				.withColor(0x80FF20);
-			state.nameTagAttachment = new net.minecraft.world.phys.Vec3(0.0, size * 0.6F - 0.15F, 0.0);
-			// Nie durch Waende.
-			state.isDiscrete = true;
-		}
-
-		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
-			return;
-		}
-		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F) / 0.3F;
-		if (XpOrbTweaks.valueScale) {
-			f *= XpOrbTweaks.valueScaleFactor(entity.getValue());
-		}
-		// 1.21.8: angewendet in EntityRenderDispatcherMixin.
-		((XpOrbValueHolder) state).xporbtweaks$setShadowScale(f);
-	}
-
-	// ------------------------------------------------------------------
-	// Eigenleuchten: Vanilla addiert +7 auf das Blocklicht.
-	// ------------------------------------------------------------------
-
-	@ModifyExpressionValue(
-		method = "getBlockLightLevel(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/core/BlockPos;)I",
-		at = @At(value = "CONSTANT", args = "intValue=7")
-	)
-	private int xporbtweaks$glow(int original) {
-		if (!XpOrbTweaks.active()) {
-			return original;
-		}
-		return XpOrbTweaks.clampInt(XpOrbTweaks.glow, 0, 15);
 	}
 }
