@@ -45,7 +45,6 @@ Vier Eingriffe in `net.minecraft.client.render.entity.ExperienceOrbEntityRendere
 
 | Hook | Ziel | Steuert |
 |---|---|---|
-| `@Inject` HEAD, cancellable | `render` | Kugeln ganz ausblenden |
 | `@ModifyArgs` | `MatrixStack.scale(FFF)` in `render` | Groesse |
 | `@Redirect` | `OrderedRenderCommandQueue.submitCustom(...)` in `render` | Farbe, Deckkraft, Groesse nach Wert |
 | `@Inject` RETURN | `updateRenderState` | XP-Wert in den State, Schattengroesse |
