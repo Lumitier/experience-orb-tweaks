@@ -1,10 +1,8 @@
 package com.lumitier.xporbtweaks.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.lumitier.xporbtweaks.XpOrbTweaks;
-import com.lumitier.xporbtweaks.duck.XpOrbValueHolder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -89,7 +87,7 @@ public class ExperienceOrbEntityRendererMixin {
 			original.call(matrices, x, y, z);
 			return;
 		}
-		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
+		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE);
 		original.call(matrices, s, s, s);
 	}
 
@@ -120,28 +118,17 @@ public class ExperienceOrbEntityRendererMixin {
 		final float v1 = (tile / 4 * 16 + 16) / 64.0F;
 		final int light = state.lightCoords;
 
-		final int value = ((XpOrbValueHolder) state).xporbtweaks$getValue();
-
-		final int argb = XpOrbTweaks.resolveColor(state.ageInTicks, value);
+		final int argb = XpOrbTweaks.resolveColor(state.ageInTicks);
 		final int ca = (argb >>> 24) & 0xFF;
 		final int cr = (argb >> 16)  & 0xFF;
 		final int cg = (argb >> 8)   & 0xFF;
 		final int cb = argb          & 0xFF;
 
-		// Groesse nach XP-Wert. Nicht ueber matrixStack.scale, weil der Aufruf
-		// vor submitCustom liegt und dort der RenderState nicht vorliegt -
-		// stattdessen direkt an den Eckpunkten, um die Quadmitte (0, 0.25).
-		final float g = XpOrbTweaks.valueScale ? XpOrbTweaks.valueScaleFactor(value) : 1.0F;
-		final float x0 = -0.5F * g;
-		final float x1 =  0.5F * g;
-		final float y0 = 0.25F + (-0.25F - 0.25F) * g;
-		final float y1 = 0.25F + ( 0.75F - 0.25F) * g;
-
 		original.call(self, submitMatrices, layer, (SubmitNodeCollector.CustomGeometryRenderer) (entry, consumer) -> {
-			xporbtweaks$vertex(consumer, entry, x0, y0, cr, cg, cb, ca, u0, v1, light);
-			xporbtweaks$vertex(consumer, entry, x1, y0, cr, cg, cb, ca, u1, v1, light);
-			xporbtweaks$vertex(consumer, entry, x1, y1, cr, cg, cb, ca, u1, v0, light);
-			xporbtweaks$vertex(consumer, entry, x0, y1, cr, cg, cb, ca, u0, v0, light);
+			xporbtweaks$vertex(consumer, entry, -0.5F, -0.25F, cr, cg, cb, ca, u0, v1, light);
+			xporbtweaks$vertex(consumer, entry, 0.5F, -0.25F, cr, cg, cb, ca, u1, v1, light);
+			xporbtweaks$vertex(consumer, entry, 0.5F, 0.75F, cr, cg, cb, ca, u1, v0, light);
+			xporbtweaks$vertex(consumer, entry, -0.5F, 0.75F, cr, cg, cb, ca, u0, v0, light);
 		});
 	}
 
@@ -169,48 +156,10 @@ public class ExperienceOrbEntityRendererMixin {
 	)
 	private void xporbtweaks$updateState(ExperienceOrb entity, ExperienceOrbRenderState state,
 	                                     float tickDelta, CallbackInfo ci) {
-		// Den echten XP-Wert mitfuehren. VALUE ist TrackedData, also auch auf
-		// dem Client korrekt - auch bei einem von Clumps verschmolzenen Orb.
-		((XpOrbValueHolder) state).xporbtweaks$setValue(entity.getValue());
-
-		// Wert ueber der Kugel. Vanilla zeichnet ihn: render() ruft am Ende
-		// super.submit(), und das zeichnet nameTag an nameTagAttachment.
-		float range = XpOrbTweaks.valueLabelRange;
-		if (XpOrbTweaks.active() && XpOrbTweaks.valueLabels
-				&& state.distanceToCameraSq <= range * range) {
-			float size = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F);
-			if (XpOrbTweaks.valueScale) {
-				size *= XpOrbTweaks.valueScaleFactor(entity.getValue());
-			}
-			state.nameTag = net.minecraft.network.chat.Component.literal("+" + entity.getValue())
-				.withColor(0x80FF20);
-			state.nameTagAttachment = new net.minecraft.world.phys.Vec3(0.0, size * 0.6F - 0.15F, 0.0);
-			// Nie durch Waende.
-			state.isDiscrete = true;
-		}
-
 		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
 			return;
 		}
-		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, 2.0F) / 0.3F;
-		if (XpOrbTweaks.valueScale) {
-			f *= XpOrbTweaks.valueScaleFactor(entity.getValue());
-		}
+		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE) / 0.3F;
 		state.shadowRadius *= f;
-	}
-
-	// ------------------------------------------------------------------
-	// Eigenleuchten: Vanilla addiert +7 auf das Blocklicht.
-	// ------------------------------------------------------------------
-
-	@ModifyExpressionValue(
-		method = "getBlockLightLevel(Lnet/minecraft/world/entity/ExperienceOrb;Lnet/minecraft/core/BlockPos;)I",
-		at = @At(value = "CONSTANT", args = "intValue=7")
-	)
-	private int xporbtweaks$glow(int original) {
-		if (!XpOrbTweaks.active()) {
-			return original;
-		}
-		return XpOrbTweaks.clampInt(XpOrbTweaks.glow, 0, 15);
 	}
 }
