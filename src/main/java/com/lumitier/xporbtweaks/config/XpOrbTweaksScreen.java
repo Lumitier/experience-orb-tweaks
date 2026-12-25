@@ -79,7 +79,7 @@ public final class XpOrbTweaksScreen {
 			.build();
 	}
 
-	/** Farbwaehler mit Hex-Feld und Alphakanal. */
+	/** Farbwaehler mit Hex-Feld, ohne Deckkraft - die hat ihren eigenen Regler. */
 	private static Option<java.awt.Color> colorPicker(String id, int def,
 	                                                  java.util.function.Supplier<Integer> getter,
 	                                                  java.util.function.Consumer<Integer> setter) {
@@ -87,10 +87,10 @@ public final class XpOrbTweaksScreen {
 			.name(key(id))
 			.description(desc(id))
 			.binding(
-				new java.awt.Color(def, true),
-				() -> new java.awt.Color(getter.get(), true),
-				v -> setter.accept(v.getRGB()))
-			.controller(opt -> ColorControllerBuilder.create(opt).allowAlpha(true))
+				new java.awt.Color(def),
+				() -> new java.awt.Color(getter.get()),
+				v -> setter.accept((v.getRGB() & 0xFFFFFF) | (def & 0xFF000000)))
+			.controller(opt -> ColorControllerBuilder.create(opt).allowAlpha(false))
 			.build();
 	}
 
@@ -110,14 +110,8 @@ public final class XpOrbTweaksScreen {
 				.name(Text.translatable("xporbtweaks.category.orbs"))
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.general"))
-					.option(toggle("render_orbs", true,
-						() -> XpOrbTweaks.renderOrbs, v -> XpOrbTweaks.renderOrbs = v))
-					.build())
-
-				.group(OptionGroup.createBuilder()
 					.name(Text.translatable("xporbtweaks.group.scale"))
-					.option(slider("scale", 0.30F, 0.05F, XpOrbTweaks.VANILLA_SCALE, 0.01F,
+					.option(slider("scale", 0.30F, XpOrbTweaks.MIN_SCALE, XpOrbTweaks.VANILLA_SCALE, 0.01F,
 						() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v))
 					.option(toggle("scale_shadow", true,
 						() -> XpOrbTweaks.scaleShadow, v -> XpOrbTweaks.scaleShadow = v))
@@ -137,14 +131,14 @@ public final class XpOrbTweaksScreen {
 						() -> XpOrbTweaks.color, v -> XpOrbTweaks.color = v))
 					.option(colorPicker("pulse_color", XpOrbTweaks.DEFAULT_PULSE_COLOR,
 						() -> XpOrbTweaks.pulseColor, v -> XpOrbTweaks.pulseColor = v))
+					.option(intSlider("opacity", XpOrbTweaks.MAX_OPACITY, XpOrbTweaks.MIN_OPACITY, XpOrbTweaks.MAX_OPACITY, 5,
+						() -> XpOrbTweaks.opacity, v -> XpOrbTweaks.opacity = v))
 					.build())
 
 				.group(OptionGroup.createBuilder()
 					.name(Text.translatable("xporbtweaks.group.rainbow"))
 					.option(toggle("rainbow", false,
 						() -> XpOrbTweaks.rainbow, v -> XpOrbTweaks.rainbow = v))
-					.option(intSlider("rainbow_opacity", 255, 0, 255, 1,
-						() -> XpOrbTweaks.rainbowOpacity, v -> XpOrbTweaks.rainbowOpacity = v))
 					.option(intSlider("rainbow_speed", 10, 1, 50, 1,
 						() -> XpOrbTweaks.rainbowSpeed, v -> XpOrbTweaks.rainbowSpeed = v))
 					.build())
