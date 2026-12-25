@@ -49,6 +49,18 @@ public final class XpOrbTweaks {
 	 */
 	public static final float VANILLA_SCALE = 0.30F;
 
+	/**
+	 * Kleinste Groesse: die Haelfte von Vanilla. Winzige oder unsichtbare
+	 * Kugeln waeren dasselbe wie Ausblenden, und das ist raus, weil es freiere
+	 * Sicht gab als in Vanilla. Dasselbe gilt fuer die Deckkraft.
+	 */
+	public static final float MIN_SCALE = 0.15F;
+
+	/** Deckkraft in Prozent von Vanilla. Nie kraeftiger, nie unter der Haelfte. */
+	public static final int MIN_OPACITY = 50;
+	public static final int MAX_OPACITY = 100;
+	private static final int VANILLA_ALPHA = 0x80;
+
 	/** Mod global an/aus. */
 	public static volatile boolean enabled = true;
 
@@ -66,9 +78,6 @@ public final class XpOrbTweaks {
 		return enabled && !serverDisabled;
 	}
 
-	/** Erfahrungskugeln ueberhaupt zeichnen. */
-	public static volatile boolean renderOrbs = true;
-
 	/** Absolute Groesse. Vanilla ist 0.30, das ist zugleich das Maximum. */
 	public static volatile float scale = VANILLA_SCALE;
 
@@ -81,17 +90,17 @@ public final class XpOrbTweaks {
 	/** Pulsgeschwindigkeit. 10 entspricht Vanilla (Divisor 2.0). */
 	public static volatile int pulseSpeed = 10;
 
-	/** Grundfarbe als ARGB. Der Alphakanal ist die Deckkraft. */
+	/** Grundfarbe. Nur die Farbe zaehlt, die Deckkraft steht in opacity. */
 	public static volatile int color = DEFAULT_COLOR;
 
-	/** Zielfarbe des Pulsierens als ARGB. */
+	/** Zielfarbe des Pulsierens, ebenso ohne Deckkraft. */
 	public static volatile int pulseColor = DEFAULT_PULSE_COLOR;
 
 	/** Regenbogenmodus: ueberschreibt beide Farben. */
 	public static volatile boolean rainbow = false;
 
-	/** Deckkraft im Regenbogenmodus, 0..255. */
-	public static volatile int rainbowOpacity = 255;
+	/** Deckkraft aller Kugeln in Prozent von Vanilla, auch im Regenbogen. */
+	public static volatile int opacity = MAX_OPACITY;
 
 	/** Regenbogengeschwindigkeit. 10 entspricht ca. 5 Sekunden pro Runde. */
 	public static volatile int rainbowSpeed = 10;
@@ -104,13 +113,12 @@ public final class XpOrbTweaks {
 		return clampInt((int) (a + (b - a) * t), 0, 255);
 	}
 
-	/** Lineare Interpolation zweier ARGB-Werte. */
-	public static int lerpArgb(int c1, int c2, float t) {
-		int a = lerp8((c1 >>> 24) & 0xFF, (c2 >>> 24) & 0xFF, t);
+	/** Lineare Interpolation zweier Farben, ohne Deckkraft. */
+	private static int lerpRgb(int c1, int c2, float t) {
 		int r = lerp8((c1 >> 16)  & 0xFF, (c2 >> 16)  & 0xFF, t);
 		int g = lerp8((c1 >> 8)   & 0xFF, (c2 >> 8)   & 0xFF, t);
 		int b = lerp8(c1          & 0xFF, c2          & 0xFF, t);
-		return (a << 24) | (r << 16) | (g << 8) | b;
+		return (r << 16) | (g << 8) | b;
 	}
 
 	// Der Regenbogen-Farbton haengt nur an der Uhrzeit, nicht am einzelnen Orb.
@@ -137,17 +145,22 @@ public final class XpOrbTweaks {
 	 * Reihenfolge: Regenbogen schlaegt Pulsieren, Pulsieren schlaegt Grundfarbe.
 	 */
 	public static int resolveColor(float age) {
+		int alpha = VANILLA_ALPHA * clampInt(opacity, MIN_OPACITY, MAX_OPACITY) / 100;
+		return (alpha << 24) | resolveRgb(age);
+	}
+
+	private static int resolveRgb(float age) {
 		if (rainbow) {
-			return (clampInt(rainbowOpacity, 0, 255) << 24) | rainbowRgb();
+			return rainbowRgb();
 		}
 		int sp = clampInt(pulseSpeed, 0, 50);
 		if (!shouldPulse || sp == 0) {
-			return color;
+			return color & 0xFFFFFF;
 		}
 		// Vanilla: age / 2.0F. pulseSpeed 10 trifft das exakt.
 		float divisor = 20.0F / sp;
 		float t = ((float) Math.sin(age / divisor) + 1.0F) * 0.5F;
-		return lerpArgb(color, pulseColor, t);
+		return lerpRgb(color, pulseColor, t);
 	}
 
 	// ------------------------------------------------------------------
@@ -167,9 +180,11 @@ public final class XpOrbTweaks {
 
 	/** Alle Werte in gueltige Bereiche zwingen. */
 	public static void sanitize() {
-		scale          = clamp(scale, 0.05F, VANILLA_SCALE);
+		scale          = clamp(scale, MIN_SCALE, VANILLA_SCALE);
 		pulseSpeed     = clampInt(pulseSpeed, 0, 50);
-		rainbowOpacity = clampInt(rainbowOpacity, 0, 255);
+		opacity        = clampInt(opacity, MIN_OPACITY, MAX_OPACITY);
+		color          = (color & 0xFFFFFF) | (VANILLA_ALPHA << 24);
+		pulseColor     = (pulseColor & 0xFFFFFF) | (VANILLA_ALPHA << 24);
 		rainbowSpeed   = clampInt(rainbowSpeed, 1, 50);
 	}
 
@@ -186,7 +201,6 @@ public final class XpOrbTweaks {
 	/** Reines Daten-Transferobjekt fuer JSON. */
 	private static final class Data {
 		boolean enabled = true;
-		boolean renderOrbs = true;
 		float scale = VANILLA_SCALE;
 		boolean scaleShadow = true;
 		boolean shouldPulse = true;
@@ -194,7 +208,7 @@ public final class XpOrbTweaks {
 		int color = DEFAULT_COLOR;
 		int pulseColor = DEFAULT_PULSE_COLOR;
 		boolean rainbow = false;
-		int rainbowOpacity = 255;
+		int opacity = MAX_OPACITY;
 		int rainbowSpeed = 10;
 	}
 
@@ -206,7 +220,6 @@ public final class XpOrbTweaks {
 					Data d = GSON.fromJson(r, Data.class);
 					if (d != null) {
 						enabled        = d.enabled;
-						renderOrbs     = d.renderOrbs;
 						scale          = d.scale;
 						scaleShadow    = d.scaleShadow;
 						shouldPulse    = d.shouldPulse;
@@ -214,7 +227,7 @@ public final class XpOrbTweaks {
 						color          = d.color;
 						pulseColor     = d.pulseColor;
 						rainbow        = d.rainbow;
-						rainbowOpacity = d.rainbowOpacity;
+						opacity        = d.opacity;
 						rainbowSpeed   = d.rainbowSpeed;
 					}
 				}
@@ -233,7 +246,6 @@ public final class XpOrbTweaks {
 			Files.createDirectories(p.getParent());
 			Data d = new Data();
 			d.enabled        = enabled;
-			d.renderOrbs     = renderOrbs;
 			d.scale          = scale;
 			d.scaleShadow    = scaleShadow;
 			d.shouldPulse    = shouldPulse;
@@ -241,7 +253,7 @@ public final class XpOrbTweaks {
 			d.color          = color;
 			d.pulseColor     = pulseColor;
 			d.rainbow        = rainbow;
-			d.rainbowOpacity = rainbowOpacity;
+			d.opacity        = opacity;
 			d.rainbowSpeed   = rainbowSpeed;
 			try (Writer w = Files.newBufferedWriter(p)) {
 				GSON.toJson(d, w);

@@ -57,23 +57,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class ExperienceOrbEntityRendererMixin {
 
 	// ------------------------------------------------------------------
-	// Kugeln komplett ausblenden
-	// ------------------------------------------------------------------
-
-	@Inject(
-		method = "submit(Lnet/minecraft/client/renderer/entity/state/ExperienceOrbRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
-		at = @At("HEAD"),
-		cancellable = true
-	)
-	private void xporbtweaks$maybeSkip(ExperienceOrbRenderState state, PoseStack matrices,
-	                                   SubmitNodeCollector queue, CameraRenderState camera,
-	                                   CallbackInfo ci) {
-		if (XpOrbTweaks.active() && !XpOrbTweaks.renderOrbs) {
-			ci.cancel();
-		}
-	}
-
-	// ------------------------------------------------------------------
 	// Groesse: Vanilla skaliert mit 0.3F, wir setzen den Wert direkt.
 	// ------------------------------------------------------------------
 
@@ -87,7 +70,7 @@ public class ExperienceOrbEntityRendererMixin {
 			original.call(matrices, x, y, z);
 			return;
 		}
-		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE);
+		float s = XpOrbTweaks.clamp(XpOrbTweaks.scale, XpOrbTweaks.MIN_SCALE, XpOrbTweaks.VANILLA_SCALE);
 		original.call(matrices, s, s, s);
 	}
 
@@ -159,7 +142,7 @@ public class ExperienceOrbEntityRendererMixin {
 		if (!XpOrbTweaks.active() || !XpOrbTweaks.scaleShadow) {
 			return;
 		}
-		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, 0.05F, XpOrbTweaks.VANILLA_SCALE) / 0.3F;
+		float f = XpOrbTweaks.clamp(XpOrbTweaks.scale, XpOrbTweaks.MIN_SCALE, XpOrbTweaks.VANILLA_SCALE) / 0.3F;
 		state.shadowRadius *= f;
 	}
 }
