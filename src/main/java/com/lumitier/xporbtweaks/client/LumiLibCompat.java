@@ -83,10 +83,8 @@ public final class LumiLibCompat {
 					() -> XpOrbTweaks.enabled, v -> XpOrbTweaks.enabled = v, true)
 				.toggle("render_orbs",
 					() -> XpOrbTweaks.renderOrbs, v -> XpOrbTweaks.renderOrbs = v, true)
-				.intSlider("glow", 0, 15, 1,
-					() -> XpOrbTweaks.glow, v -> XpOrbTweaks.glow = v, 7)
 			.section("scale")
-				.slider("scale", 0.05F, 2.0F, 0.01F,
+				.slider("scale", 0.05F, XpOrbTweaks.VANILLA_SCALE, 0.01F,
 					() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v, 0.30F)
 				.toggle("scale_shadow",
 					() -> XpOrbTweaks.scaleShadow, v -> XpOrbTweaks.scaleShadow = v, true)
@@ -107,21 +105,6 @@ public final class LumiLibCompat {
 					() -> XpOrbTweaks.rainbowOpacity, v -> XpOrbTweaks.rainbowOpacity = v, 255)
 				.intSlider("rainbow_speed", 1, 50, 1,
 					() -> XpOrbTweaks.rainbowSpeed, v -> XpOrbTweaks.rainbowSpeed = v, 10)
-			.section("value")
-				.toggle("value_scale",
-					() -> XpOrbTweaks.valueScale, v -> XpOrbTweaks.valueScale = v, false)
-				.slider("value_scale_max", 1.0F, 5.0F, 0.1F,
-					() -> XpOrbTweaks.valueScaleMax, v -> XpOrbTweaks.valueScaleMax = v, 2.0F)
-				.toggle("value_color",
-					() -> XpOrbTweaks.valueColor, v -> XpOrbTweaks.valueColor = v, false)
-				.color("value_color_high",
-					() -> XpOrbTweaks.valueColorHigh, v -> XpOrbTweaks.valueColorHigh = v, XpOrbTweaks.DEFAULT_VALUE_COLOR)
-				.intSlider("value_max", 10, 100000, 10,
-					() -> XpOrbTweaks.valueMax, v -> XpOrbTweaks.valueMax = v, 2477)
-				.toggle("value_labels",
-					() -> XpOrbTweaks.valueLabels, v -> XpOrbTweaks.valueLabels = v, false)
-				.slider("value_label_range", 2.0F, 32.0F, 1.0F,
-					() -> XpOrbTweaks.valueLabelRange, v -> XpOrbTweaks.valueLabelRange = v, 8.0F)
 			.save(XpOrbTweaks::save)
 			.build();
 	}

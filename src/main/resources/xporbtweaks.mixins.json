@@ -4,8 +4,7 @@
   "package": "com.lumitier.xporbtweaks.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "ExperienceOrbEntityRendererMixin",
-    "ExperienceOrbEntityRenderStateMixin"
+    "ExperienceOrbEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
