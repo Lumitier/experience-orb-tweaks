@@ -113,13 +113,11 @@ public final class XpOrbTweaksScreen {
 					.name(Text.translatable("xporbtweaks.group.general"))
 					.option(toggle("render_orbs", true,
 						() -> XpOrbTweaks.renderOrbs, v -> XpOrbTweaks.renderOrbs = v))
-					.option(intSlider("glow", 7, 0, 15, 1,
-						() -> XpOrbTweaks.glow, v -> XpOrbTweaks.glow = v))
 					.build())
 
 				.group(OptionGroup.createBuilder()
 					.name(Text.translatable("xporbtweaks.group.scale"))
-					.option(slider("scale", 0.30F, 0.05F, 2.0F, 0.01F,
+					.option(slider("scale", 0.30F, 0.05F, XpOrbTweaks.VANILLA_SCALE, 0.01F,
 						() -> XpOrbTweaks.scale, v -> XpOrbTweaks.scale = v))
 					.option(toggle("scale_shadow", true,
 						() -> XpOrbTweaks.scaleShadow, v -> XpOrbTweaks.scaleShadow = v))
@@ -149,24 +147,6 @@ public final class XpOrbTweaksScreen {
 						() -> XpOrbTweaks.rainbowOpacity, v -> XpOrbTweaks.rainbowOpacity = v))
 					.option(intSlider("rainbow_speed", 10, 1, 50, 1,
 						() -> XpOrbTweaks.rainbowSpeed, v -> XpOrbTweaks.rainbowSpeed = v))
-					.build())
-
-				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("xporbtweaks.group.value"))
-					.option(toggle("value_scale", false,
-						() -> XpOrbTweaks.valueScale, v -> XpOrbTweaks.valueScale = v))
-					.option(slider("value_scale_max", 2.0F, 1.0F, 5.0F, 0.1F,
-						() -> XpOrbTweaks.valueScaleMax, v -> XpOrbTweaks.valueScaleMax = v))
-					.option(toggle("value_color", false,
-						() -> XpOrbTweaks.valueColor, v -> XpOrbTweaks.valueColor = v))
-					.option(colorPicker("value_color_high", XpOrbTweaks.DEFAULT_VALUE_COLOR,
-						() -> XpOrbTweaks.valueColorHigh, v -> XpOrbTweaks.valueColorHigh = v))
-					.option(intSlider("value_max", 2477, 10, 100000, 10,
-						() -> XpOrbTweaks.valueMax, v -> XpOrbTweaks.valueMax = v))
-					.option(toggle("value_labels", false,
-						() -> XpOrbTweaks.valueLabels, v -> XpOrbTweaks.valueLabels = v))
-					.option(slider("value_label_range", 8.0F, 2.0F, 32.0F, 1.0F,
-						() -> XpOrbTweaks.valueLabelRange, v -> XpOrbTweaks.valueLabelRange = v))
 					.build())
 
 				.build())
